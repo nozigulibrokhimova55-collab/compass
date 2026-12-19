@@ -4,8 +4,6 @@ import { Button } from './Button'
 import { Frame } from './Frame'
 
 type EmptyStateProps = {
-  /** Mono tab label, lowercase, e.g. `quizzes.frame`. */
-  label: string
   /** Material icon shown in the orange circle. */
   icon: string
   title: string
@@ -16,9 +14,9 @@ type EmptyStateProps = {
 }
 
 /** "Nothing here yet": a friendly line or two and one clear next action. */
-export function EmptyState({ label, icon, title, children, action, className = '' }: EmptyStateProps) {
+export function EmptyState({ icon, title, children, action, className = '' }: EmptyStateProps) {
   return (
-    <Frame label={label} className={className} bodyClassName="flex h-full flex-col items-start gap-4 p-6 md:p-8">
+    <Frame className={className} bodyClassName="flex h-full flex-col items-start gap-4 p-6 md:p-8">
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FBE1D8] text-accent-strong">
         <Icon name={icon} className="text-[26px]" />
       </span>

@@ -48,14 +48,14 @@ export default function TeacherCalendar() {
   return (
     <>
       <BackLink to="/teacher/class">Class</BackLink>
-      <SectionHeader as="h1" size="sm" align="left" script="the term" title="Calendar" className="mt-6" />
+      <SectionHeader as="h1" size="sm" align="left" script="the term" title="Class" highlight="calendar." className="mt-6" />
       {gate ??
         (!course.book ? (
-          <EmptyState label="calendar.frame" icon="menu_book" title="Pick the textbook first" className="mt-10 max-w-xl" action={{ label: 'Choose course materials', to: `/teacher/class/${cls.id}/materials` }}>
+          <EmptyState icon="menu_book" title="Pick the textbook first" className="mt-10 max-w-xl" action={{ label: 'Choose course materials', to: `/teacher/class/${cls.id}/materials` }}>
             The calendar is built from the book’s chapters and sections.
           </EmptyState>
         ) : !course.schedule || course.sessions.length === 0 ? (
-          <EmptyState label="calendar.frame" icon="calendar_month" title="No calendar yet" className="mt-10 max-w-xl" action={{ label: 'Set up the schedule', to: `/teacher/class/${cls.id}/schedule` }}>
+          <EmptyState icon="calendar_month" title="No calendar yet" className="mt-10 max-w-xl" action={{ label: 'Set up the schedule', to: `/teacher/class/${cls.id}/schedule` }}>
             Pick your dates, class days and chapters, and Compass lays out the term.
           </EmptyState>
         ) : (
@@ -242,7 +242,7 @@ function CalendarEditor({ classId, className, book, schedule, sessions, reload }
         <div className="mt-4 rounded-3xl border border-card-line bg-white p-3 shadow-card lg:p-4">
           <div aria-hidden="true" className="grid grid-cols-7 gap-1.5">
             {WEEKDAYS.map((d) => (
-              <span key={d.n} className="pb-1 text-center font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-navy-soft">
+              <span key={d.n} className="pb-1 text-center font-inter text-[14px] font-semibold text-navy-soft">
                 {d.short}
               </span>
             ))}

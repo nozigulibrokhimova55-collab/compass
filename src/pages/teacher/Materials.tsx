@@ -24,7 +24,7 @@ export default function TeacherMaterials() {
   return (
     <>
       <BackLink to="/teacher/class">Class</BackLink>
-      <SectionHeader as="h1" size="sm" align="left" script="the book" title="Course materials" className="mt-6" />
+      <SectionHeader as="h1" size="sm" align="left" script="the book" title="Course" highlight="materials." className="mt-6" />
       {gate ?? (
         <>
           {course.book ? (
@@ -65,7 +65,7 @@ function PickBook({ classId, className, unknown, onPicked }: { classId: string; 
       <ul className="mt-6 grid gap-6 md:grid-cols-2">
         {allBooks().map((b) => (
           <li key={b.id}>
-            <Frame label={`${b.id}.frame`} className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
+            <Frame tone="glass" className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
               <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">{b.syllabus.title}</h2>
               <p className="font-inter text-[15px] text-navy-soft">
                 {b.syllabus.author} · {b.syllabus.chapters.length} chapters
@@ -103,8 +103,8 @@ function BookView({ book, classId }: { book: Book; classId: string }) {
   return (
     <>
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <Frame label="book.frame" bodyClassName="p-6 md:p-8">
-          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">Textbook</p>
+        <Frame bodyClassName="p-6 md:p-8">
+          <p className="font-inter text-[14px] font-semibold text-navy-soft">Textbook</p>
           <h2 className="mt-1 break-words font-grotesk text-[30px] font-black leading-tight tracking-[-0.02em]">{s.title}</h2>
           {s.author && <p className="mt-1 font-inter text-[17px] text-navy-soft">by {s.author}</p>}
           {(s.attribution || s.license) && (
@@ -124,7 +124,7 @@ function BookView({ book, classId }: { book: Book; classId: string }) {
             ) : null}
           </div>
         </Frame>
-        <Frame label="quizzes.frame" bodyClassName="p-6">
+        <Frame tone="note" bodyClassName="p-6">
           <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">How quizzes use the book</h2>
           <p className="mt-2 font-inter text-[15px] leading-6 text-navy-soft">
             Quizzes read the text of the pages listed for each section, never the whole book, and never its pictures. Some pictures in the book have their own licenses.
@@ -145,7 +145,7 @@ function BookView({ book, classId }: { book: Book; classId: string }) {
             const core = s.core_chapters.includes(ch.number)
             return (
               <li key={ch.number}>
-                <Frame label={`ch${String(ch.number).padStart(2, '0')}.frame`} tabEnd={core ? <span className="rounded-full bg-accent-strong px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-white">Core</span> : undefined} className="h-full" bodyClassName="p-5 md:p-6">
+                <Frame tone="glass" label={`Chapter ${ch.number}`} tabEnd={core ? <span className="rounded-full bg-accent-strong px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-white">Core</span> : undefined} className="h-full" bodyClassName="p-5 md:p-6">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">
                       <span className="mr-1.5 text-accent">{ch.number}.</span>
@@ -158,7 +158,7 @@ function BookView({ book, classId }: { book: Book; classId: string }) {
                       </a>
                     ) : null}
                   </div>
-                  <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.08em] text-navy-soft">
+                  <p className="mt-1 font-inter font-semibold text-[14px] text-navy-soft">
                     {pagesLabel(ch.start_page, ch.end_page)} · {ch.suggested_classes} classes with the quiz
                   </p>
                   <ul className="mt-4 divide-y divide-card-line border-t border-card-line">
@@ -234,13 +234,12 @@ function UploadedFiles({ classId, calendarBook }: { classId: string; calendarBoo
           {state.files.map((f) => (
             <li key={f.id}>
               <Frame
-                label={`${f.fileType}.frame`}
                 tabEnd={calendarBook === uploadBookId(f.id) ? <span className="rounded-full bg-accent-strong px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-white">Calendar</span> : undefined}
                 className="h-full"
                 bodyClassName="flex h-full flex-col gap-2 p-5 md:p-6"
               >
                 <h3 className="break-words font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">{f.title}</h3>
-                <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-navy-soft">
+                <p className="font-inter font-semibold text-[14px] text-navy-soft">
                   {fileTypeLabel(f.fileType)} · {f.pageCount} {unitOf(f.fileType)}s
                 </p>
                 <Button to={`/teacher/class/${classId}/materials/${f.id}`} variant="navy" icon="arrow_forward" className="mt-auto w-fit">

@@ -48,12 +48,11 @@ export default function DesignSystem() {
       <SkyBackground />
       <SiteHeader />
       <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 pb-32 pt-20 md:px-8">
-        <SectionHeader as="h1" script="the building blocks" title="Design system" note="Every piece on this page uses sample data from Ms. Park’s class." />
+        <SectionHeader as="h1" script="the building blocks" title="Design" highlight="system." note="Every piece on this page uses sample data from Ms. Park’s class." />
 
         <Block name="1 · Frame">
           <div className="grid gap-8 md:grid-cols-2">
             <Frame
-              label="attendance.frame"
               tabEnd={<span className="rounded-full bg-white/85 px-2.5 py-0.5 font-mono text-[12px] text-navy">{today.day}, Oct 9</span>}
             >
               <h3 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">{CLASS.name}</h3>
@@ -69,11 +68,22 @@ export default function DesignSystem() {
                 })}
               </ul>
             </Frame>
-            <Frame label="note.frame" tone="navy">
+            <Frame tone="navy">
               <h3 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Dark frames work too</h3>
               <p className="mt-3 font-inter text-[16px] leading-7 text-white/85">
-                Hover a frame, or tab to something inside it, and the blue selection outline shows up. Each frame also draws it once when it first scrolls into view.
+                Each card slides up once when it first scrolls into view. Cards you can click or pick also lift a little on hover.
               </p>
+            </Frame>
+          </div>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            <Frame tone="glass" label="Glass">
+              <p className="font-inter text-[16px] leading-7 text-navy-soft">Frosted, so the sky shows through. For lists and things you come back to.</p>
+            </Frame>
+            <Frame tone="paper" label="Paper">
+              <p className="font-inter text-[16px] leading-7 text-navy-soft">Warm off-white. For explanations, summaries and side notes.</p>
+            </Frame>
+            <Frame tone="note" label="Note" hoverable>
+              <p className="font-inter text-[16px] leading-7 text-navy">Sticky-note beige. For tips and things that need a look. This one lifts on hover.</p>
             </Frame>
           </div>
         </Block>
@@ -173,9 +183,9 @@ export default function DesignSystem() {
           <Accordion
             className="max-w-3xl"
             items={[
-              { tab: 'step_01.frame', title: 'Paste your lesson notes', body: 'Drop in a file or paste text. Compass reads it and suggests topics.' },
-              { tab: 'step_02.frame', title: 'Pick a topic and difficulty', body: 'Choose how many questions you want and how hard they should be.' },
-              { tab: 'step_03.frame', title: 'Review, then publish', body: 'Edit any question. Nothing reaches students until you press publish.' },
+              { title: 'Paste your lesson notes', body: 'Drop in a file or paste text. Compass reads it and suggests topics.' },
+              { title: 'Pick a topic and difficulty', body: 'Choose how many questions you want and how hard they should be.' },
+              { title: 'Review, then publish', body: 'Edit any question. Nothing reaches students until you press publish.' },
             ]}
           />
         </Block>
@@ -190,7 +200,7 @@ export default function DesignSystem() {
           >
             <BrowserWindow url="compass.app/teacher/quiz">
               <div className="rounded-xl border border-card-line bg-white p-4">
-                <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-navy-soft">Sample · Question 1 of 5</p>
+                <p className="font-inter font-semibold text-[14px] text-navy-soft">Sample · Question 1 of 5</p>
                 <p className="mt-2 font-inter text-[16px] font-semibold leading-6 text-navy">A cart rolls at a steady speed. Is there a net force on it?</p>
                 <ul className="mt-3 flex flex-col gap-2">
                   {['Yes, or it would stop', 'No, the forces balance'].map((a, i) => (

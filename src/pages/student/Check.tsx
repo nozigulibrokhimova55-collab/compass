@@ -20,7 +20,7 @@ export default function StudentCheck() {
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
     return (
-      <EmptyState label="check.frame" icon="event_busy" title="We can’t find that day" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to attendance', to: '/student/attendance', icon: 'arrow_back' }}>
+      <EmptyState icon="event_busy" title="We can’t find that day" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to attendance', to: '/student/attendance', icon: 'arrow_back' }}>
         Open the check from your attendance page.
       </EmptyState>
     )

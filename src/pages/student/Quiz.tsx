@@ -38,7 +38,7 @@ export default function StudentQuiz() {
   if (!load) return <Loading />
   if (!load.quiz) {
     return (
-      <EmptyState label="quiz.frame" icon="error" title="We couldn’t open this quiz" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to quizzes', to: '/student/quizzes', icon: 'arrow_back' }}>
+      <EmptyState icon="error" title="We couldn’t open this quiz" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to quizzes', to: '/student/quizzes', icon: 'arrow_back' }}>
         {load.error}
       </EmptyState>
     )

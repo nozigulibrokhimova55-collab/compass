@@ -525,7 +525,7 @@ function QuizMaker() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="fresh from the book" title="Make a quiz" />
+      <SectionHeader as="h1" size="sm" align="left" script="fresh from the book" title="Make a" highlight="quiz." />
 
       {stage !== 'done' && (
         <ol className="mt-8 flex flex-wrap gap-2" aria-label="Steps">
@@ -533,11 +533,17 @@ function QuizMaker() {
             <li
               key={s.id}
               aria-current={i === stageIndex ? 'step' : undefined}
-              className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] ${
-                i === stageIndex ? 'bg-navy text-white' : i < stageIndex ? 'bg-white text-navy' : 'bg-white/80 text-navy-soft'
+              className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-inter text-[15px] font-semibold shadow-card ${
+                i === stageIndex ? 'bg-navy text-white' : i < stageIndex ? 'bg-white text-navy' : 'bg-white/70 text-navy-soft backdrop-blur-sm'
               }`}
             >
-              {i < stageIndex ? <Icon name="check" className="text-[16px]" /> : <span>0{i + 1}</span>}
+              <span
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-bold ${
+                  i === stageIndex ? 'bg-accent-strong text-white' : i < stageIndex ? 'bg-[#E3F5EA] text-[#1F5C35]' : 'bg-[#EEF4FB] text-navy'
+                }`}
+              >
+                {i < stageIndex ? <Icon name="check" className="text-[16px]" /> : i + 1}
+              </span>
               {s.label}
             </li>
           ))}
@@ -573,7 +579,7 @@ function QuizMaker() {
                 Loading your books…
               </p>
             ) : !book ? (
-              <Frame label="book.frame" bodyClassName="flex flex-col items-start gap-3 p-5 md:p-6">
+              <Frame tone="note" bodyClassName="flex flex-col items-start gap-3 p-5 md:p-6">
                 <h3 className="font-grotesk text-[22px] font-extrabold leading-tight tracking-[-0.01em]">Upload your book first</h3>
                 <p className="font-inter text-[15px] leading-6 text-navy-soft">
                   {materialsError ?? 'Upload the PDF your class uses. Compass splits it into chapters, you check them once, and then you just type a chapter number here.'}
@@ -582,7 +588,7 @@ function QuizMaker() {
               </Frame>
             ) : (
               <>
-                <Frame label="book.frame" bodyClassName="flex flex-col gap-3 p-4 md:p-5">
+                <Frame tone="glass" bodyClassName="flex flex-col gap-3 p-4 md:p-5">
                   {materials.length > 1 ? (
                     <Field id="quiz-book" label="Book">
                       <select id="quiz-book" value={book.material.id} onChange={(e) => pickBook(e.target.value)} disabled={!!busyNote} className={`${inputClass} cursor-pointer`}>
@@ -595,7 +601,7 @@ function QuizMaker() {
                     </Field>
                   ) : (
                     <div>
-                      <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-navy-soft">Book</p>
+                      <p className="font-inter font-semibold text-[14px] text-navy-soft">Book</p>
                       <p className="break-words font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">{book.material.title}</p>
                     </div>
                   )}
@@ -649,7 +655,7 @@ function QuizMaker() {
                     <p className="mt-2 flex flex-wrap items-baseline gap-x-2 rounded-xl bg-[#F3F7FC] px-4 py-2.5 font-inter text-[15px] leading-6 text-navy">
                       <Icon name="menu_book" className="translate-y-[3px] text-[18px] text-select" />
                       <span className="font-semibold">{picked.title}</span>
-                      <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-navy-soft">
+                      <span className="font-inter font-semibold text-[14px] text-navy-soft">
                         {unit === 'page' ? 'Pages' : 'Lines'} {picked.start} to {picked.end}
                       </span>
                     </p>
@@ -733,7 +739,7 @@ function QuizMaker() {
               <DraftStatusLine status={draftStatus} />
             </div>
             <div className="flex flex-col items-start gap-2 md:items-end">
-              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-navy-soft">
+              <p className="font-inter font-semibold text-[14px] text-navy-soft">
                 {chapter ? `${chapter.title} · ` : ''}
                 {approved.length} of {drafts.length} approved
               </p>
@@ -844,7 +850,7 @@ function QuizMaker() {
         >
           <BrowserWindow url="compass.app/student/quiz">
             <div className="rounded-xl border border-card-line bg-white p-4">
-              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-navy-soft">What students see · Due {dueLabel}</p>
+              <p className="font-inter font-semibold text-[14px] text-navy-soft">What students see · Due {dueLabel}</p>
               <p className="mt-2 break-words font-grotesk text-[20px] font-extrabold leading-6 tracking-[-0.01em]">{title || 'Untitled quiz'}</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#EEF4FB]" aria-hidden="true">
                 <div className="h-full rounded-full bg-accent-strong" style={{ width: `${100 / Math.max(approved.length, 1)}%` }} />
@@ -926,14 +932,14 @@ function DraftStatusLine({ status }: { status: DraftStatus }) {
 function DraftList({ drafts, busy, onOpen, onDelete }: { drafts: DraftSummary[]; busy: boolean; onOpen: (id: string) => void; onDelete: (d: DraftSummary) => void }) {
   const [confirm, setConfirm] = useState<string | null>(null)
   return (
-    <Frame label="drafts.frame" bodyClassName="p-4 md:p-5">
+    <Frame bodyClassName="p-4 md:p-5">
       <p className="font-inter text-[15px] font-semibold">Drafts waiting for you</p>
       <ul className="mt-2 flex flex-col divide-y divide-dashed divide-card-line">
         {drafts.map((d) => (
           <li key={d.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="break-words font-inter text-[15px] font-semibold leading-6">{d.title}</p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-navy-soft">
+              <p className="font-inter font-semibold text-[14px] text-navy-soft">
                 {d.approvedCount} of {d.questionCount} approved
               </p>
             </div>

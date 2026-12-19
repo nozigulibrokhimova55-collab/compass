@@ -1,12 +1,21 @@
 import type { ReactNode } from 'react'
 import { Icon } from '../Icon'
 
-/** Small mono heading between blocks, on a white pill so it reads on the notebook grid. */
+/**
+ * Heading between blocks: a bold sentence-case title straight on the sky, and the count (the
+ * part after " · ", e.g. "Students · 4") in a small orange badge.
+ */
 export function BlockTitle({ children, id, end }: { children: string; id?: string; end?: ReactNode }) {
+  const [title, count] = children.split(' · ')
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id={id} className="w-fit scroll-mt-24 rounded-full bg-white/85 px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-navy backdrop-blur-sm">
-        {children}
+      <h2 id={id} className="flex scroll-mt-24 items-center gap-2.5 font-grotesk text-[26px] font-bold leading-tight tracking-[-0.02em] text-navy md:text-[30px]">
+        {title}
+        {count !== undefined && (
+          <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-accent-strong px-2.5 font-inter text-[15px] font-bold tracking-normal text-white">
+            {count}
+          </span>
+        )}
       </h2>
       {end}
     </div>

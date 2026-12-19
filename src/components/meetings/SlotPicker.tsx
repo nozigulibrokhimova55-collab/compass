@@ -22,7 +22,7 @@ export function SlotPicker({ slots, value, onChange, legend, name }: SlotPickerP
       <legend className="sr-only">{legend}</legend>
       {days.map((d) => (
         <div key={d.day}>
-          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-navy-soft">{d.title}</p>
+          <p className="font-inter text-[14px] font-semibold text-navy-soft">{d.title}</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             {d.items.map((s) => {
               const on = value === s.slotId

@@ -37,11 +37,13 @@ type ThreadCardProps = {
   footer?: ReactNode
   /** Extra controls on the right of the header (e.g. a language switcher). */
   headerEnd?: ReactNode
+  /** Messages appear one after another the first time the card scrolls into view. */
+  stagger?: boolean
   className?: string
 }
 
 /** Chat-style card: header with avatars, messages with times and file chips, and orange mono dividers. */
-export function ThreadCard({ title, subtitle, people, items, footer, headerEnd, className = '' }: ThreadCardProps) {
+export function ThreadCard({ title, subtitle, people, items, footer, headerEnd, stagger = false, className = '' }: ThreadCardProps) {
   const { ref, seen } = useInView<HTMLElement>()
   return (
     <section ref={ref} aria-label={title} className={`reveal ${seen ? 'is-visible' : ''} overflow-hidden rounded-3xl border border-card-line bg-white shadow-card ${className}`}>
@@ -53,21 +55,21 @@ export function ThreadCard({ title, subtitle, people, items, footer, headerEnd, 
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-grotesk text-[18px] font-extrabold leading-6 tracking-[-0.01em] text-navy">{title}</h3>
-          {subtitle && <p className="font-mono text-[12px] uppercase tracking-[0.1em] text-navy-soft">{subtitle}</p>}
+          {subtitle && <p className="font-inter font-semibold text-[14px] text-navy-soft">{subtitle}</p>}
         </div>
         {headerEnd}
       </header>
 
-      <ol className="flex flex-col gap-5 px-5 py-6 md:px-7">
+      <ol className={`flex flex-col gap-5 px-5 py-6 md:px-7 ${stagger ? 'thread-stagger' : ''}`}>
         {items.map((item, i) =>
           item.kind === 'divider' ? (
-            <li key={i} className="flex items-center gap-3 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-strong">
+            <li key={i} style={stagger ? { animationDelay: `${200 + i * 140}ms` } : undefined} className="flex items-center gap-3 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-strong">
               <span aria-hidden="true" className="h-px flex-1 border-t border-dashed border-accent/50" />
               {item.label}
               <span aria-hidden="true" className="h-px flex-1 border-t border-dashed border-accent/50" />
             </li>
           ) : (
-            <li key={i} className={`flex gap-3 ${item.mine ? 'flex-row-reverse text-right' : ''}`}>
+            <li key={i} style={stagger ? { animationDelay: `${200 + i * 140}ms` } : undefined} className={`flex gap-3 ${item.mine ? 'flex-row-reverse text-right' : ''}`}>
               <Avatar person={item.from} />
               <div className={`min-w-0 max-w-[85%] ${item.mine ? 'items-end' : ''} flex flex-col`}>
                 <p className="font-inter text-[14px] leading-5">

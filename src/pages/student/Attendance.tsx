@@ -60,10 +60,10 @@ function AttendanceBody() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="your month" title="Attendance" />
+      <SectionHeader as="h1" size="sm" align="left" script="your month" title="My" highlight="attendance." />
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <Frame label="calendar.frame" bodyClassName="p-4 sm:p-6">
+        <Frame bodyClassName="p-4 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className="grid size-11 cursor-pointer place-items-center rounded-xl text-navy hover:bg-[#EEF4FB]">
               <Icon name="chevron_left" className="text-[26px]" />
@@ -90,7 +90,7 @@ function AttendanceBody() {
             <div className="mt-4">
               <div aria-hidden="true" className="grid grid-cols-7 gap-1 sm:gap-1.5">
                 {WEEKDAYS.map((d) => (
-                  <span key={d} className="pb-1 text-center font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-navy-soft">
+                  <span key={d} className="pb-1 text-center font-inter text-[14px] font-semibold text-navy-soft">
                     {d}
                   </span>
                 ))}
@@ -167,9 +167,9 @@ function AttendanceBody() {
           </p>
         ) : (
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
-            {missed.map((day, i) => (
+            {missed.map((day) => (
               <li key={day}>
-                <CatchUpCard day={day} number={i + 1} book={book} links={links} session={calendar?.sessions.find((x) => x.day === day && x.kind !== 'cancelled') ?? null} />
+                <CatchUpCard day={day} book={book} links={links} session={calendar?.sessions.find((x) => x.day === day && x.kind !== 'cancelled') ?? null} />
               </li>
             ))}
           </ul>
@@ -179,7 +179,7 @@ function AttendanceBody() {
   )
 }
 
-function CatchUpCard({ day, number, book, links, session }: { day: string; number: number; book: Book | null; links: Record<number, string> | null; session: ClassSession | null }) {
+function CatchUpCard({ day, book, links, session }: { day: string; book: Book | null; links: Record<number, string> | null; session: ClassSession | null }) {
   const { user } = useSession()
   const { cls } = useClassData()
   const { topic: sampleTopic } = useDayTopic(cls?.id, day)
@@ -190,7 +190,7 @@ function CatchUpCard({ day, number, book, links, session }: { day: string; numbe
   const done = check.score !== undefined
 
   return (
-    <Frame label={`catchup_${String(number).padStart(2, '0')}.frame`} className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
+    <Frame tone="paper" className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
       <p className="font-grotesk text-[22px] font-extrabold leading-snug tracking-[-0.01em]">
         {topic ? (
           <>

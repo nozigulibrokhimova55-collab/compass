@@ -5,8 +5,10 @@ import { StickyNote } from './StickyNote'
 type SectionHeaderProps = {
   /** Small handwritten line above the headline, e.g. "first things first". */
   script: string
-  /** The headline. It's shown in uppercase; write it in sentence case. */
+  /** The headline, in sentence case. */
   title: string
+  /** Optional last words, shown in orange on a soft white marker, e.g. title "Who are" + highlight "you?". */
+  highlight?: string
   /** Optional sticky note under the headline. */
   note?: ReactNode
   as?: 'h1' | 'h2'
@@ -18,28 +20,36 @@ type SectionHeaderProps = {
 }
 
 const SIZES = {
-  lg: 'text-[44px] sm:text-[64px] lg:text-[96px]',
-  md: 'text-[44px] sm:text-[56px] lg:text-[72px]',
-  sm: 'text-[36px] sm:text-[48px] lg:text-[56px]',
+  lg: 'text-[42px] sm:text-[60px] lg:text-[80px]',
+  md: 'text-[40px] sm:text-[52px] lg:text-[64px]',
+  sm: 'text-[34px] sm:text-[42px] lg:text-[50px]',
 }
 
-/** Orange script line, a huge uppercase headline that reacts to the mouse, and a rotated sticky note. */
-export function SectionHeader({ script, title, note, as = 'h2', id, align = 'center', size = 'lg', className = '' }: SectionHeaderProps) {
+/** Orange script line, a bold sentence-case headline that reacts to the mouse (last words in orange), and a sticky note. */
+export function SectionHeader({ script, title, highlight, note, as = 'h2', id, align = 'center', size = 'lg', className = '' }: SectionHeaderProps) {
   const center = align === 'center'
   return (
     <header className={`flex flex-col ${center ? 'items-center text-center' : 'items-start text-left'} ${className}`}>
-      <p className="w-fit -rotate-2 rounded-full bg-white/85 px-4 py-0.5 font-hand text-[26px] font-bold leading-9 text-accent-strong backdrop-blur-sm md:text-[30px]">
+      <p className="w-fit -rotate-2 rounded-full bg-white/85 px-4 py-0.5 font-hand text-[24px] font-bold leading-9 text-accent-strong backdrop-blur-sm md:text-[28px]">
         {script}
       </p>
       <Kinetic
         as={as}
         id={id}
-        label={title}
-        className={`mt-4 font-grotesk font-black uppercase leading-[0.92] tracking-[-0.045em] text-navy ${SIZES[size]}`}
+        label={highlight ? `${title} ${highlight}` : title}
+        className={`mt-3 font-grotesk font-extrabold leading-[1.04] tracking-[-0.025em] text-navy ${SIZES[size]}`}
       >
         <Chars text={title} />
+        {highlight && (
+          <>
+            {' '}
+            <span className="marker">
+              <Chars text={highlight} />
+            </span>
+          </>
+        )}
       </Kinetic>
-      {note && <StickyNote className="mt-7">{note}</StickyNote>}
+      {note && <StickyNote className="mt-6">{note}</StickyNote>}
     </header>
   )
 }

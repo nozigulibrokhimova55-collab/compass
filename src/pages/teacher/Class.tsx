@@ -32,7 +32,7 @@ function ClassBody() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="your people" title="Class" />
+      <SectionHeader as="h1" size="sm" align="left" script="your people" title="Your" highlight="class." />
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
         <StatementCard as="h2" title={`Students join ${cls.name} with`} highlight={cls.code} footer={[cls.unit ?? 'Your class', plural(students.length, 'student')]}>
@@ -57,14 +57,14 @@ function ClassBody() {
       <section aria-labelledby="course" className="mt-16">
         <BlockTitle id="course">Course</BlockTitle>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <Frame label="materials.frame" className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
+          <Frame tone="paper" className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
             <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">Course materials</h2>
             <p className="font-inter text-[15px] leading-6 text-navy-soft">The textbook this class follows, its chapters and pages.</p>
             <Button to={`/teacher/class/${cls.id}/materials`} variant="outline" icon="menu_book" className="mt-auto w-fit">
               Open course materials
             </Button>
           </Frame>
-          <Frame label="schedule.frame" className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
+          <Frame tone="glass" className="h-full" bodyClassName="flex h-full flex-col gap-3 p-6">
             <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">Schedule</h2>
             <p className="font-inter text-[15px] leading-6 text-navy-soft">Class days, days off, and which section you teach each class. Move, cancel or add classes on the calendar.</p>
             <div className="mt-auto flex flex-wrap gap-2">
@@ -83,7 +83,6 @@ function ClassBody() {
         <BlockTitle id="roster">{`Students · ${students.length}`}</BlockTitle>
         {students.length === 0 ? (
           <EmptyState
-            label="students.frame"
             icon="group_add"
             title="No students yet"
             className="mt-6 max-w-xl"
@@ -92,7 +91,7 @@ function ClassBody() {
             Share your code <span className="font-mono font-semibold text-navy">{cls.code}</span>. Each student shows up here as soon as they sign up with it.
           </EmptyState>
         ) : (
-          <Frame label="students.frame" className="mt-6">
+          <Frame tone="glass" className="mt-6">
             <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2">
               {students.map((s) => (
                 <li key={s.id} className="flex min-h-12 items-center gap-3 border-b border-card-line py-2 font-inter text-[16px] last:border-b-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0">

@@ -16,7 +16,7 @@ export default function StudentRetry() {
   if (retries.loading) return <Loading />
   if (retries.error && !set) {
     return (
-      <EmptyState label="retry.frame" icon="error" title="We couldn’t load your retries" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to my gaps', to: '/student/gaps', icon: 'arrow_back' }}>
+      <EmptyState icon="error" title="We couldn’t load your retries" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to my gaps', to: '/student/gaps', icon: 'arrow_back' }}>
         {retries.error}
       </EmptyState>
     )
@@ -54,7 +54,7 @@ export default function StudentRetry() {
 
   if (questions.length === 0) {
     return (
-      <EmptyState label="retry.frame" icon="check_circle" title="Nothing to retry today" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to my gaps', to: '/student/gaps', icon: 'arrow_back' }}>
+      <EmptyState icon="check_circle" title="Nothing to retry today" className="mx-auto mt-6 max-w-xl" action={{ label: 'Back to my gaps', to: '/student/gaps', icon: 'arrow_back' }}>
         Missed questions come back here 2 days after you miss them.
       </EmptyState>
     )

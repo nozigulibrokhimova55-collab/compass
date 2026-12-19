@@ -30,7 +30,7 @@ export function useTeacherClass(): { ok: true; cls: ClassInfo } | { ok: false; c
       ok: false,
       cls: null,
       screen: (
-        <PageNotice label="error.frame" title="We couldn’t load your class" alert>
+        <PageNotice title="We couldn’t load your class" alert>
           {error}
         </PageNotice>
       ),
@@ -41,7 +41,7 @@ export function useTeacherClass(): { ok: true; cls: ClassInfo } | { ok: false; c
       ok: false,
       cls: null,
       screen: (
-        <EmptyState label="class.frame" icon="search_off" title="We can’t find that class" className="mt-10 max-w-xl" action={{ label: 'Back to your class', to: '/teacher/class', icon: 'arrow_back' }}>
+        <EmptyState icon="search_off" title="We can’t find that class" className="mt-10 max-w-xl" action={{ label: 'Back to your class', to: '/teacher/class', icon: 'arrow_back' }}>
           The link may be old, or the class belongs to someone else.
         </EmptyState>
       ),
@@ -55,7 +55,7 @@ export function courseGate(course: { loading: boolean; error: string | null; mis
   if (course.loading) return <Loading />
   if (course.missingMigration) {
     return (
-      <PageNotice label="setup.frame" title="The calendar isn’t switched on yet">
+      <PageNotice title="The calendar isn’t switched on yet">
         Its tables need to be added to the database once. Ask Mauricio (or anyone with access to Supabase) to run <span className="font-mono text-[14px] text-navy">{MIGRATION_FILE}</span> in the SQL
         Editor, then reload this page.
       </PageNotice>
@@ -63,7 +63,7 @@ export function courseGate(course: { loading: boolean; error: string | null; mis
   }
   if (course.error) {
     return (
-      <PageNotice label="error.frame" title="We couldn’t load the course" alert>
+      <PageNotice title="We couldn’t load the course" alert>
         {course.error}
       </PageNotice>
     )

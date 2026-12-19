@@ -34,7 +34,6 @@ export function QuestionFrame(props: Props) {
 }
 
 function QuestionView({ number, draft, chapter, onEdit, onRegenerate, onDelete, onToggleApprove, busy }: Props) {
-  const label = `q${String(number).padStart(2, '0')}.frame`
   const numeric = draft.type === 'numeric'
   const action =
     'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 font-inter text-[14px] font-semibold text-navy transition-colors hover:bg-[#EEF4FB] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50'
@@ -42,7 +41,7 @@ function QuestionView({ number, draft, chapter, onEdit, onRegenerate, onDelete, 
 
   return (
     <Frame
-      label={label}
+      label={`Question ${number}`}
       selected={chapter && approved}
       tabEnd={
         chapter ? (
@@ -173,7 +172,7 @@ function QuestionEditor({ number, draft, chapter, onSave, onCancel }: Props) {
   }
 
   return (
-    <Frame label={`q${String(number).padStart(2, '0')}.frame`} selected bodyClassName="p-5 md:p-7">
+    <Frame label={`Question ${number}`} selected bodyClassName="p-5 md:p-7">
       <div className="flex flex-col gap-4">
         <Field id={`${base}-text`} label={`Question ${number}`}>
           <textarea id={`${base}-text`} rows={2} value={text} onChange={(e) => setText(e.target.value)} className={`${inputClass} resize-y py-3 leading-6`} />

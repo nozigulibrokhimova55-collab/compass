@@ -42,13 +42,13 @@ function HomeBody({ att }: { att: ReturnType<typeof useAttendance> }) {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="good to see you" title={`Hi, ${user.name}`} />
+      <SectionHeader as="h1" size="sm" align="left" script="good to see you" title="Hi," highlight={user.name} />
 
       <Bento className="mt-10">
         {/* Today's class */}
         <BentoItem span={4}>
-          <Frame label="today.frame" tabEnd={<DatePill>{att.todayLabel}</DatePill>} className="h-full" bodyClassName="flex h-full flex-col p-6 md:p-7">
-            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">Today’s class</p>
+          <Frame tabEnd={<DatePill>{att.todayLabel}</DatePill>} className="h-full" bodyClassName="flex h-full flex-col p-6 md:p-7">
+            <p className="font-inter text-[14px] font-semibold text-navy-soft">Today’s class</p>
             <h2 className="mt-1 font-grotesk text-[26px] font-extrabold leading-tight tracking-[-0.02em] md:text-[30px]">{cls.name}</h2>
             <p className="mt-2 font-inter text-[16px] leading-7 text-navy-soft">
               {topic ? (
@@ -121,7 +121,6 @@ function HomeBody({ att }: { att: ReturnType<typeof useAttendance> }) {
         <BentoItem span={4}>
           {!latestQuiz || !top ? (
             <EmptyState
-              label="misconception.frame"
               icon="quiz"
               title="No quiz results yet"
               className="h-full"
@@ -153,7 +152,7 @@ function HomeBody({ att }: { att: ReturnType<typeof useAttendance> }) {
 
         {/* Waiting for approval */}
         <BentoItem span={2}>
-          <Frame label="approve.frame" tabEnd={latestQuiz ? <SampleTag /> : undefined} className="h-full" bodyClassName="flex h-full flex-col p-6">
+          <Frame tone="glass" tabEnd={latestQuiz ? <SampleTag /> : undefined} className="h-full" bodyClassName="flex h-full flex-col p-6">
             <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">Waiting for you</h2>
             {!latestQuiz || waiting.length === 0 ? (
               <p className="mt-3 font-inter text-[16px] leading-7 text-navy-soft">

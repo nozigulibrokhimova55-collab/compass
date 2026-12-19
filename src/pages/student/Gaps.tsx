@@ -23,7 +23,7 @@ function GapsBody() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="where to focus" title="My gaps" />
+      <SectionHeader as="h1" size="sm" align="left" script="where to focus" title="My" highlight="gaps." />
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="relative">
@@ -40,7 +40,7 @@ function GapsBody() {
         <BlockTitle id="topics" end={<SampleTag />}>
           How each topic is going
         </BlockTitle>
-        <Frame label="topics.frame" className="mt-6" bodyClassName="p-5 md:p-7">
+        <Frame className="mt-6" bodyClassName="p-5 md:p-7">
           <ul className="grid gap-6 md:grid-cols-2 md:gap-x-10">
             {progress.topics.map((t) => {
               const now = t.weeks[t.weeks.length - 1]
@@ -50,7 +50,7 @@ function GapsBody() {
                 <li key={t.id}>
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="font-inter text-[16px] font-semibold">{t.name}</span>
-                    <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-navy-soft">{progressWords(now)}</span>
+                    <span className="font-inter text-[14px] font-semibold text-navy-soft">{progressWords(now)}</span>
                   </div>
                   <div className="relative mt-2 h-3 overflow-hidden rounded-full bg-[#EEF4FB]" role="img" aria-label={`${t.name}: ${progressWords(now)}, ${change > 0.05 ? 'going up' : 'about the same'} over four weeks`}>
                     {/* Where it was four weeks ago, then where it is now */}
@@ -89,12 +89,12 @@ function GapsBody() {
             {retries.error}
           </p>
         ) : retries.cards.length === 0 ? (
-          <EmptyState label="retry.frame" icon="check_circle" title="Nothing to retry" className="mt-6 max-w-xl" action={{ label: 'Go to quizzes', to: '/student/quizzes' }}>
+          <EmptyState icon="check_circle" title="Nothing to retry" className="mt-6 max-w-xl" action={{ label: 'Go to quizzes', to: '/student/quizzes' }}>
             When you miss a question on a quiz, it lands here and comes back for another try.
           </EmptyState>
         ) : (
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1fr]">
-            <Frame label="due.frame" bodyClassName="flex flex-col gap-4 p-6">
+            <Frame tone="glass" bodyClassName="flex flex-col gap-4 p-6">
               <h3 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">{retries.due.length > 0 ? `${plural(retries.due.length, 'question')} ready now` : 'Nothing due today'}</h3>
               {retries.due.length > 0 ? (
                 <>
@@ -107,7 +107,7 @@ function GapsBody() {
                 <p className="font-inter text-[16px] leading-7 text-navy-soft">Your next retry shows up here when it’s due.</p>
               )}
             </Frame>
-            <Frame label="later.frame" bodyClassName="flex flex-col gap-4 p-6">
+            <Frame tone="paper" bodyClassName="flex flex-col gap-4 p-6">
               <h3 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Coming back later</h3>
               {retries.upcoming.length > 0 ? <MistakeList items={retries.upcoming} showDue /> : <p className="font-inter text-[16px] leading-7 text-navy-soft">Nothing waiting.</p>}
               {retries.learned.length > 0 && (

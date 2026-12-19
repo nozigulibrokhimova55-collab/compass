@@ -44,7 +44,7 @@ function ReportBody() {
 
   if (!quiz && !isSampleQuiz) {
     return (
-      <EmptyState label="report.frame" icon="search_off" title="We can’t find that quiz" className="mt-10 max-w-xl" action={{ label: 'Back to reports', to: '/teacher/reports', icon: 'arrow_back' }}>
+      <EmptyState icon="search_off" title="We can’t find that quiz" className="mt-10 max-w-xl" action={{ label: 'Back to reports', to: '/teacher/reports', icon: 'arrow_back' }}>
         It may have been removed, or the link is from a different class.
       </EmptyState>
     )
@@ -121,8 +121,8 @@ function MixUp({ number, m, total, onFlag }: { number: number; m: Misconception;
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
-      <Frame label={`mixup_${n}.frame`} bodyClassName="p-6 md:p-8">
-        <p className="font-grotesk text-[40px] font-black leading-none tracking-[-0.04em] text-accent" aria-hidden="true">
+      <Frame bodyClassName="p-6 md:p-8">
+        <p className="font-grotesk text-[40px] font-black leading-none tracking-[-0.025em] text-accent" aria-hidden="true">
           {n}
         </p>
         <h3 className="mt-3 font-grotesk text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] md:text-[30px]">
@@ -135,7 +135,7 @@ function MixUp({ number, m, total, onFlag }: { number: number; m: Misconception;
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-[#F3F7FC] p-3">
-            <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-navy-soft">Students</dt>
+            <dt className="font-inter text-[14px] font-semibold text-navy-soft">Students</dt>
             <dd className="mt-1 font-grotesk text-[26px] font-black leading-none">{m.students}</dd>
           </div>
           <div className="rounded-2xl bg-[#FBE1D8] p-3">
@@ -143,7 +143,7 @@ function MixUp({ number, m, total, onFlag }: { number: number; m: Misconception;
             <dd className="mt-1 font-grotesk text-[26px] font-black leading-none text-[#9C3412]">{m.confidentWrong}</dd>
           </div>
           <div className="col-span-2 rounded-2xl bg-[#F3F7FC] p-3 sm:col-span-1">
-            <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-navy-soft">Questions</dt>
+            <dt className="font-inter text-[14px] font-semibold text-navy-soft">Questions</dt>
             <dd className="mt-1 font-grotesk text-[26px] font-black leading-none">{m.questions.join(', ')}</dd>
           </div>
         </dl>
@@ -178,7 +178,7 @@ function MixUp({ number, m, total, onFlag }: { number: number; m: Misconception;
                 <li key={e.id} className={`rounded-2xl border p-4 transition-opacity ${flagged ? 'border-dashed border-card-line bg-[#F8FAFD]' : 'border-card-line bg-white'}`}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`font-inter text-[15px] font-semibold ${flagged ? 'text-navy-soft line-through' : ''}`}>{e.student}</span>
-                    <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-navy-soft">Q{e.questionNumber}</span>
+                    <span className="font-inter font-semibold text-[14px] text-navy-soft">Q{e.questionNumber}</span>
                     <span className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] ${c.cls}`}>{c.label}</span>
                   </div>
                   <p className="mt-2 font-inter text-[15px] leading-6">{e.question}</p>
@@ -208,13 +208,13 @@ function MixUp({ number, m, total, onFlag }: { number: number; m: Misconception;
         </div>
       </Frame>
 
-      {plan && <PlanCard key={`${plan.id}-${plan.edited}`} plan={plan} number={n} />}
+      {plan && <PlanCard key={`${plan.id}-${plan.edited}`} plan={plan} />}
     </div>
   )
 }
 
 /** The suggested 10-minute review on a navy card: Approve, or Edit each step. */
-function PlanCard({ plan, number }: { plan: ReviewPlan; number: string }) {
+function PlanCard({ plan }: { plan: ReviewPlan }) {
   const notify = useToast()
   const { approve, saveSteps } = useReviewPlans()
   const [editing, setEditing] = useState(false)
@@ -234,7 +234,7 @@ function PlanCard({ plan, number }: { plan: ReviewPlan; number: string }) {
   const minutes = steps.reduce((sum, s) => sum + (Number.isFinite(s.minutes) ? s.minutes : 0), 0)
 
   return (
-    <Frame label={`plan_${number}.frame`} tone="navy" id={`plan-${plan.id}`} className="scroll-mt-24" bodyClassName="p-6 md:p-7">
+    <Frame tone="navy" id={`plan-${plan.id}`} className="scroll-mt-24" bodyClassName="p-6 md:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-accent-soft">Suggested review</p>
         {plan.approved && (
@@ -244,7 +244,7 @@ function PlanCard({ plan, number }: { plan: ReviewPlan; number: string }) {
           </span>
         )}
       </div>
-      <h3 className="mt-2 font-grotesk text-[30px] font-black leading-none tracking-[-0.03em] text-white">
+      <h3 className="mt-2 font-grotesk text-[30px] font-black leading-none tracking-[-0.02em] text-white">
         {editing ? minutes : plan.minutes}
         <span className="text-accent"> min</span>
       </h3>

@@ -23,7 +23,7 @@ export default function ParentMeetings() {
   if (loading) return <Loading />
   if (error) {
     return (
-      <PageNotice label="error.frame" title="We couldn’t load meetings" alert>
+      <PageNotice title="We couldn’t load meetings" alert>
         {error} Check your connection, then reload the page.
       </PageNotice>
     )
@@ -34,7 +34,7 @@ export default function ParentMeetings() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="with the teacher" title="Meetings" />
+      <SectionHeader as="h1" size="sm" align="left" script="with the teacher" title="Teacher" highlight="meetings." />
       <p className="mt-4 w-fit max-w-2xl rounded-xl bg-white/85 px-4 py-3 font-inter text-[15px] leading-6 text-navy backdrop-blur-sm">
         Book a 60 minute meeting with your child’s teacher. All times are Seoul time.
       </p>
@@ -43,14 +43,14 @@ export default function ParentMeetings() {
       <section aria-labelledby="yours" className="mt-12">
         <BlockTitle id="yours">{`Your meetings · ${upcoming.length}`}</BlockTitle>
         {upcoming.length === 0 ? (
-          <EmptyState label="yours.frame" icon="event_busy" title="No meetings booked" className="mt-6 max-w-xl">
+          <EmptyState icon="event_busy" title="No meetings booked" className="mt-6 max-w-xl">
             When you book a time, it shows up here. You can move or cancel it any time before it starts.
           </EmptyState>
         ) : (
           <ul className="mt-6 grid gap-6">
             {upcoming.map((m) => (
               <li key={m.slotId}>
-                <Frame label="meeting.frame" bodyClassName="p-5 md:p-7">
+                <Frame tone="glass" bodyClassName="p-5 md:p-7">
                   <h3 className="font-grotesk text-[22px] font-extrabold leading-tight tracking-[-0.01em]">{slotLabel(m.startsAt, m.endsAt)}</h3>
                   <p className="mt-1 font-inter text-[16px] text-navy-soft">
                     With {m.teacherName}, about {m.studentName ?? 'your child'}
@@ -75,7 +75,6 @@ export default function ParentMeetings() {
         <BlockTitle id="book">Book a meeting</BlockTitle>
         {teachers.length === 0 ? (
           <EmptyState
-            label="book.frame"
             icon="school"
             title="No teachers to meet yet"
             className="mt-6 max-w-xl"
@@ -101,7 +100,7 @@ export default function ParentMeetings() {
       {past.length > 0 && (
         <section aria-labelledby="recent" className="mt-14">
           <BlockTitle id="recent">Recent meetings</BlockTitle>
-          <Frame label="recent.frame" className="mt-6" bodyClassName="p-5 md:p-6">
+          <Frame tone="glass" className="mt-6" bodyClassName="p-5 md:p-6">
             <ul>
               {past.map((m) => (
                 <li key={m.slotId} className="border-b border-card-line py-3 font-inter text-[16px] last:border-b-0">
@@ -171,7 +170,7 @@ function BookCard({ pair, hasMeeting, onBooked }: { pair: MeetingTeacher; hasMee
   const chosen = slots?.find((s) => s.slotId === choice)
 
   return (
-    <Frame label="book_meeting.frame" bodyClassName="p-5 md:p-7">
+    <Frame bodyClassName="p-5 md:p-7">
       <h3 className="font-grotesk text-[22px] font-extrabold leading-tight tracking-[-0.01em]">
         {pair.teacherName}, about {pair.childName}
       </h3>

@@ -2,10 +2,11 @@ import type { ReactNode } from 'react'
 
 /**
  * The Home overview grid. One column on phones, six on tablets and up.
- * Tiles pick a width with `span` and can stretch down two rows with `tall`.
+ * Tiles pick a width with `span` and can stretch down two rows with `tall`. Their cards ripple in
+ * one after another the first time the grid scrolls into view (`.bento` in index.css).
  */
 export function Bento({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-6 md:auto-rows-min ${className}`}>{children}</div>
+  return <div className={`bento grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-6 md:auto-rows-min ${className}`}>{children}</div>
 }
 
 /** Width out of six columns (tablet and up). Phones always use the full width. */

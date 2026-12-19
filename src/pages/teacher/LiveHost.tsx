@@ -38,7 +38,7 @@ function Host({ sessionId }: { sessionId: string }) {
   if (live.loading) return <Loading />
   if (!live.data) {
     return (
-      <PageNotice label="error.frame" title="We couldn’t open this live quiz" alert>
+      <PageNotice title="We couldn’t open this live quiz" alert>
         {live.error}
       </PageNotice>
     )
@@ -104,7 +104,7 @@ function Host({ sessionId }: { sessionId: string }) {
 
       <div className="mt-8 grid max-w-3xl gap-6">
         {session.status === 'lobby' && (
-          <Frame label="lobby.frame" bodyClassName="p-6 md:p-8">
+          <Frame tone="paper" bodyClassName="p-6 md:p-8">
             <h2 className="font-grotesk text-[24px] font-extrabold tracking-[-0.01em]">Waiting for your students</h2>
             <p className="mt-2 font-inter text-[16px] leading-7 text-navy-soft">They’ll see “Live now” at the top of their Compass home page. Start when enough of them are here.</p>
             <div className="mt-5">
@@ -129,7 +129,7 @@ function Host({ sessionId }: { sessionId: string }) {
         )}
 
         {(session.status === 'open' || session.status === 'revealed') && current && (
-          <Frame label={`q${String(current.position).padStart(2, '0')}.frame`} bodyClassName="p-6 md:p-8">
+          <Frame label={`Question ${current.position}`} bodyClassName="p-6 md:p-8">
             <h2 className="font-grotesk text-[24px] font-extrabold leading-snug tracking-[-0.01em] md:text-[28px]">{current.text}</h2>
             <div className="mt-6">
               <QuestionBody question={current} answers={currentAnswers} revealed={session.status === 'revealed'} showCounts={showCounts} />
@@ -302,7 +302,7 @@ function Summary({ questions, answers, students }: { questions: LiveQuestion[]; 
 
   return (
     <>
-      <Frame label="results.frame" bodyClassName="p-6 md:p-8">
+      <Frame tone="glass" bodyClassName="p-6 md:p-8">
         <h2 className="font-grotesk text-[24px] font-extrabold tracking-[-0.01em]">How each question went</h2>
         {shown.length === 0 ? (
           <p className="mt-3 font-inter text-[16px] leading-7 text-navy-soft">Nobody answered anything in this one.</p>
@@ -329,7 +329,7 @@ function Summary({ questions, answers, students }: { questions: LiveQuestion[]; 
       </Frame>
 
       {students.length > 0 && (
-        <Frame label="students.frame" bodyClassName="p-6 md:p-8">
+        <Frame tone="glass" bodyClassName="p-6 md:p-8">
           <h2 className="font-grotesk text-[24px] font-extrabold tracking-[-0.01em]">Each student</h2>
           <ul className="mt-4 divide-y divide-card-line">
             {rows.map((r) => (

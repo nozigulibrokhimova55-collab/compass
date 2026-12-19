@@ -106,9 +106,9 @@ export default function Signup() {
 
   return (
     <PageShell>
-      <SectionHeader as="h1" size="md" script="nice to meet you" title="Sign up" />
+      <SectionHeader as="h1" size="md" script="nice to meet you" title="Make your" highlight="account." note="Two short steps, then you’re in." />
 
-      <Frame label="signup.frame" className="mx-auto mt-12 w-full max-w-[760px]" bodyClassName="p-6 sm:p-8 md:p-10">
+      <Frame className="mx-auto mt-12 w-full max-w-[760px]" bodyClassName="p-6 sm:p-8 md:p-10">
         {sentTo ? (
           <div key="sent" role="status" className="step-in flex flex-col gap-4">
             <h2 ref={stepHeading} tabIndex={-1} className="font-grotesk text-[28px] font-extrabold tracking-[-0.02em] text-navy outline-none md:text-[32px]">
@@ -127,7 +127,7 @@ export default function Signup() {
           <>
             {/* Step indicator */}
             <div className="flex items-center justify-between gap-4">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-navy-soft">
+              <p className="font-inter text-[14px] font-semibold text-navy-soft">
                 Step {step} of 2 · {step === 1 ? 'Who are you?' : 'Your details'}
               </p>
               <div className="flex w-28 gap-1.5" aria-hidden="true">
