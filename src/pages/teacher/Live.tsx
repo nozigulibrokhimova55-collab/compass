@@ -46,7 +46,7 @@ function LiveList({ classId }: { classId: string }) {
   if (sessions.loading) return <Loading />
   if (!sessions.data) {
     return (
-      <PageNotice label="error.frame" title="We couldn’t load live quizzes" alert>
+      <PageNotice title="We couldn’t load live quizzes" alert>
         {sessions.error}
       </PageNotice>
     )
@@ -57,10 +57,10 @@ function LiveList({ classId }: { classId: string }) {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="everyone at once" title="Live quiz" />
+      <SectionHeader as="h1" size="sm" align="left" script="everyone at once" title="Live" highlight="quiz." />
 
       {running ? (
-        <Frame label="live_now.frame" className="mt-10 max-w-2xl" bodyClassName="flex flex-col items-start gap-4 p-6 md:p-8">
+        <Frame className="mt-10 max-w-2xl" bodyClassName="flex flex-col items-start gap-4 p-6 md:p-8">
           <p className="inline-flex items-center gap-2 rounded-full bg-[#FBE1D8] px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#9C3412]">
             <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-accent-strong" />
             Running now
@@ -77,11 +77,11 @@ function LiveList({ classId }: { classId: string }) {
             <p className="rounded-2xl bg-note px-4 py-3 font-inter text-[15px] leading-6 text-[#6B3F0E]">No students have joined your class yet, so nobody could answer. Share your class code from the Class page first.</p>
           )}
           {quizzes.length === 0 ? (
-            <EmptyState label="start.frame" icon="sensors" title="Start from scratch" action={{ label: starting === 'empty' ? 'Starting…' : 'Start with quick questions', onClick: () => void start(null), icon: 'bolt' }}>
+            <EmptyState icon="sensors" title="Start from scratch" action={{ label: starting === 'empty' ? 'Starting…' : 'Start with quick questions', onClick: () => void start(null), icon: 'bolt' }}>
               You don’t have a published quiz yet. You can still go live: start an empty room and type your questions as you go. Or make a quiz first and run it live later.
             </EmptyState>
           ) : (
-            <Frame label="start.frame" bodyClassName="p-6 md:p-8">
+            <Frame bodyClassName="p-6 md:p-8">
               <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Run a quiz live</h2>
               <p className="mt-2 font-inter text-[16px] leading-7 text-navy-soft">Pick one of your quizzes. You move through it question by question and your students answer on their phones.</p>
               <ul className="mt-4 divide-y divide-card-line">
@@ -116,7 +116,7 @@ function LiveList({ classId }: { classId: string }) {
       {past.length > 0 && (
         <section aria-labelledby="past-live" className="mt-12 max-w-2xl">
           <BlockTitle id="past-live">{`Past live quizzes · ${past.length}`}</BlockTitle>
-          <Frame label="past.frame" className="mt-4" bodyClassName="px-5 py-2 md:px-6">
+          <Frame tone="glass" className="mt-4" bodyClassName="px-5 py-2 md:px-6">
             <ul className="divide-y divide-card-line">
               {past.map((s) => (
                 <PastRow key={s.id} session={s} />

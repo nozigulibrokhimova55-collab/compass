@@ -13,7 +13,7 @@ export function BrowserWindow({ url, children, className = '' }: { url: string; 
         <span className="mx-auto truncate rounded-md bg-white px-3 py-0.5 font-mono text-[12px] text-navy-soft">{url}</span>
         <span aria-hidden="true" className="w-[42px]" />
       </div>
-      <div className="bg-[#F6F9FD] p-4 md:p-5" style={{ backgroundImage: 'radial-gradient(#D6E6F7 1px, transparent 1px)', backgroundSize: '16px 16px' }}>
+      <div className="bg-[#F6F9FD] p-4 md:p-5">
         {children}
       </div>
     </div>

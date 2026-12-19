@@ -45,7 +45,7 @@ export default function ParentHome() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="this week" title={`How’s ${u.firstName}?`} />
+      <SectionHeader as="h1" size="sm" align="left" script="this week" title="How’s" highlight={`${u.firstName}?`} />
       <ChildSwitcher className="mt-6" />
       <ParentSampleNote />
 
@@ -72,7 +72,7 @@ export default function ParentHome() {
         </BentoItem>
 
         <BentoItem span={2}>
-          <Frame label="strengths.frame" className="h-full" bodyClassName="h-full p-6">
+          <Frame tone="paper" className="h-full" bodyClassName="h-full p-6">
             <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">Doing well</h2>
             <ul className="mt-3 flex flex-col gap-3">
               {u.strengths.map((s) => (
@@ -88,7 +88,7 @@ export default function ParentHome() {
         </BentoItem>
 
         <BentoItem span={2}>
-          <Frame label="working_on.frame" className="h-full" bodyClassName="h-full p-6">
+          <Frame tone="glass" className="h-full" bodyClassName="h-full p-6">
             <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">Working on</h2>
             <ul className="mt-3 flex flex-col gap-3">
               {u.workingOn.map((s) => (

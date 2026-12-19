@@ -47,18 +47,18 @@ function QuizList() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="one at a time" title="Quizzes" />
+      <SectionHeader as="h1" size="sm" align="left" script="one at a time" title="Your" highlight="quizzes." />
       <LiveNow />
 
       {studentQuizzes.length === 0 ? (
-        <EmptyState label="quizzes.frame" icon="quiz" title="No quizzes yet" className="mt-10 max-w-xl" action={{ label: 'Check again', icon: 'refresh', onClick: () => void reload() }}>
+        <EmptyState icon="quiz" title="No quizzes yet" className="mt-10 max-w-xl" action={{ label: 'Check again', icon: 'refresh', onClick: () => void reload() }}>
           When your teacher shares a quiz, it shows up here with its due date.
         </EmptyState>
       ) : (
         <div className="mt-10 grid max-w-2xl gap-10">
           <section aria-labelledby="todo">
             <BlockTitle id="todo">{`To do · ${todo.length}`}</BlockTitle>
-            <Frame label="todo.frame" className="mt-4" bodyClassName="px-5 py-2 md:px-6">
+            <Frame className="mt-4" bodyClassName="px-5 py-2 md:px-6">
               {todo.length === 0 ? (
                 <p className="py-4 font-inter text-[16px] leading-7 text-navy-soft">You’re all caught up. New quizzes show up here.</p>
               ) : (
@@ -74,7 +74,7 @@ function QuizList() {
           {done.length > 0 && (
             <section aria-labelledby="done">
               <BlockTitle id="done">{`Finished · ${done.length}`}</BlockTitle>
-              <Frame label="done.frame" className="mt-4" bodyClassName="px-5 py-2 md:px-6">
+              <Frame tone="glass" className="mt-4" bodyClassName="px-5 py-2 md:px-6">
                 <ul className="divide-y divide-card-line">
                   {done.map((q) => (
                     <QuizRow key={q.id} quiz={q} />

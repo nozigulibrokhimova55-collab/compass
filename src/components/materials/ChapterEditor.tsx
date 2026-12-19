@@ -94,7 +94,7 @@ export function ChapterEditor({ doc, method, initial, rightsConfirmed = false, d
               : `We found ${plural(initial.length, 'chapter')}. ${FOUND[method]} Check each one against the book, and fix anything that looks off.`}
           </p>
         </div>
-        <p className="break-all font-mono text-[12px] uppercase tracking-[0.12em] text-navy-soft">
+        <p className="break-all font-inter font-semibold text-[14px] text-navy-soft">
           {doc.fileName} · {plural(total, unit)}
         </p>
       </div>
@@ -221,7 +221,7 @@ function ChapterRow({ chapter: c, index, isLast, unit, errors, preview, onRename
 
   return (
     <Frame
-      label={`ch${String(index + 1).padStart(2, '0')}.frame`}
+      label={`Chapter ${index + 1}`}
       selected={!!(errors.title || errors.start || errors.end)}
       tabEnd={count !== null ? <span className="px-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-navy">{plural(count, unit)}</span> : undefined}
       bodyClassName="p-5 md:p-7"
@@ -252,7 +252,7 @@ function ChapterRow({ chapter: c, index, isLast, unit, errors, preview, onRename
         </div>
         {preview && (
           <div className="rounded-xl bg-[#F6F9FD] px-4 py-3">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-navy-soft">
+            <p className="font-inter text-[14px] font-semibold text-navy-soft">
               {Unit} {c.start} starts with
             </p>
             <p className="mt-1 break-words font-inter text-[15px] leading-6 text-navy">{preview}</p>

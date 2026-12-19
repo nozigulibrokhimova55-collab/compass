@@ -45,7 +45,7 @@ function Player({ sessionId }: { sessionId: string }) {
     return (
       <div className="mx-auto max-w-2xl">
         <BackLink to="/student/quizzes">Quizzes</BackLink>
-        <PageNotice label="error.frame" title="We couldn’t open this live quiz" alert>
+        <PageNotice title="We couldn’t open this live quiz" alert>
           {live.error}
         </PageNotice>
       </div>
@@ -59,7 +59,7 @@ function Player({ sessionId }: { sessionId: string }) {
       <BackLink to="/student">Home</BackLink>
 
       <div className="mt-6 rounded-2xl bg-white/85 p-4 backdrop-blur-sm">
-        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-navy-soft">Live quiz</p>
+        <p className="font-inter text-[14px] font-semibold text-navy-soft">Live quiz</p>
         <p className="mt-1 font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">{s.title}</p>
         <div className="mt-3 flex flex-wrap items-center gap-3" aria-live="polite">
           <StatusPill status={s.status} position={s.position} total={s.total} />
@@ -78,7 +78,7 @@ type HeadingRef = React.RefObject<HTMLHeadingElement | null>
 
 function Lobby({ headingRef }: { headingRef: HeadingRef }) {
   return (
-    <Frame label="lobby.frame" className="mt-6" bodyClassName="p-6 md:p-8">
+    <Frame tone="paper" className="mt-6" bodyClassName="p-6 md:p-8">
       <span className="grid size-12 place-items-center rounded-full bg-[#FBE1D8] text-accent-strong">
         <Icon name="hourglass_top" className="text-[26px]" />
       </span>
@@ -97,7 +97,7 @@ function QuestionStage({ state, question, headingRef, onSent }: { state: LiveSta
   const my = state.my
 
   return (
-    <Frame label={`q${String(state.position).padStart(2, '0')}.frame`} className="mt-6" bodyClassName="p-5 md:p-8">
+    <Frame label={`Question ${state.position}`} className="mt-6" bodyClassName="p-5 md:p-8">
       <h1 ref={headingRef} tabIndex={-1} className="font-grotesk text-[22px] font-extrabold leading-snug tracking-[-0.01em] outline-none md:text-[26px]">
         {question.text}
       </h1>
@@ -161,7 +161,7 @@ function QuestionStage({ state, question, headingRef, onSent }: { state: LiveSta
           </p>
           {reveal.why && (
             <div className="rounded-2xl bg-[#F3F7FC] p-4">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-navy-soft">Why</p>
+              <p className="font-inter text-[14px] font-semibold text-navy-soft">Why</p>
               <p className="mt-1 font-inter text-[16px] leading-7">{reveal.why}</p>
             </div>
           )}
@@ -268,7 +268,7 @@ function Ended({ state, headingRef }: { state: LiveState; headingRef: HeadingRef
   return (
     <>
       <div className="mt-6 rounded-3xl bg-white/90 p-5 backdrop-blur-sm md:p-7">
-        <h1 ref={headingRef} tabIndex={-1} className="font-grotesk text-[30px] font-black leading-tight tracking-[-0.03em] outline-none">
+        <h1 ref={headingRef} tabIndex={-1} className="font-grotesk text-[30px] font-black leading-tight tracking-[-0.02em] outline-none">
           {answered === 0 ? 'That’s the end.' : <>You got {right} of {answered} <span className="text-accent">right.</span></>}
         </h1>
         <p className="mt-2 font-inter text-[16px] leading-7 text-navy-soft">
@@ -295,7 +295,7 @@ function ReviewCard({ item, number }: { item: LiveReviewItem; number: number }) 
   const unit = item.unit ? ` ${item.unit}` : ''
   return (
     <li>
-      <Frame label={`q${String(number).padStart(2, '0')}.frame`} bodyClassName="p-5 md:p-7">
+      <Frame label={`Question ${number}`} bodyClassName="p-5 md:p-7">
         <h2 className="font-grotesk text-[20px] font-extrabold leading-snug tracking-[-0.01em]">{item.text}</h2>
         <div className="mt-3">
           {item.correct === null ? (

@@ -61,7 +61,7 @@ export function QuizRunner({ title, eyebrow, questions, backTo, backLabel, onFin
 
   if (total === 0) {
     return (
-      <Frame label="empty.frame" className="mt-6 max-w-xl" bodyClassName="p-6">
+      <Frame className="mt-6 max-w-xl" bodyClassName="p-6">
         <p className="font-inter text-[16px] leading-7">This one has no questions. Ask your teacher to check it.</p>
       </Frame>
     )
@@ -99,7 +99,7 @@ export function QuizRunner({ title, eyebrow, questions, backTo, backLabel, onFin
       <BackLink to={backTo}>{backLabel}</BackLink>
 
       <div className="mt-6 rounded-2xl bg-white/85 p-4 backdrop-blur-sm">
-        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-navy-soft">{eyebrow}</p>
+        <p className="font-inter text-[14px] font-semibold text-navy-soft">{eyebrow}</p>
         <p className="mt-1 font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">{title}</p>
         <div className="mt-3 flex items-center gap-3">
           <div
@@ -118,7 +118,7 @@ export function QuizRunner({ title, eyebrow, questions, backTo, backLabel, onFin
         </div>
       </div>
 
-      <Frame key={q.id} label={`q${String(index + 1).padStart(2, '0')}.frame`} className="mt-6" bodyClassName="p-5 md:p-8">
+      <Frame key={q.id} label={`Question ${index + 1}`} className="mt-6" bodyClassName="p-5 md:p-8">
         <h1 ref={headingRef} tabIndex={-1} className="font-grotesk text-[22px] font-extrabold leading-snug tracking-[-0.01em] outline-none md:text-[26px]">
           {q.text}
         </h1>
@@ -243,10 +243,10 @@ export function QuizResults({ title, eyebrow, questions, confidence, note, actio
   return (
     <div className="mx-auto max-w-2xl">
       <div className="rounded-3xl bg-white/90 p-5 backdrop-blur-sm md:p-7">
-        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-navy-soft">
+        <p className="font-inter text-[14px] font-semibold text-navy-soft">
           {eyebrow} · {title}
         </p>
-        <h1 ref={headingRef} tabIndex={-1} className="mt-2 font-grotesk text-[32px] font-black leading-tight tracking-[-0.03em] outline-none">
+        <h1 ref={headingRef} tabIndex={-1} className="mt-2 font-grotesk text-[32px] font-black leading-tight tracking-[-0.02em] outline-none">
           You got {right} of {total} <span className="text-accent">right.</span>
         </h1>
         <p className="mt-2 font-inter text-[16px] leading-7 text-navy-soft">
@@ -262,7 +262,7 @@ export function QuizResults({ title, eyebrow, questions, confidence, note, actio
           return (
             <li key={q.id}>
               <Frame
-                label={`q${String(n + 1).padStart(2, '0')}.frame`}
+                label={`Question ${n + 1}`}
                 tabEnd={
                   <span className={`rounded-full px-2.5 py-0.5 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] ${ok ? 'bg-[#E3F5EA] text-[#1F5C35]' : 'bg-[#FBE1D8] text-[#9C3412]'}`}>
                     {ok ? 'Right' : 'Missed'}

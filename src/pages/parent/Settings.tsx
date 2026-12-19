@@ -12,7 +12,7 @@ import { LANGUAGES, useChildren, useParentSettings } from '../../lib/sampleData'
 export default function ParentSettings() {
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="your way" title="Settings" />
+      <SectionHeader as="h1" size="sm" align="left" script="your way" title="Your" highlight="settings." />
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
         <LanguageCard />
         <LinkChildCard />
@@ -33,7 +33,7 @@ function LanguageCard() {
   }
 
   return (
-    <Frame label="language.frame" tabEnd={<SampleTag />} bodyClassName="p-6 md:p-7">
+    <Frame tabEnd={<SampleTag />} bodyClassName="p-6 md:p-7">
       <fieldset>
         <legend className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Preferred language</legend>
         <p className="mt-1 font-inter text-[16px] leading-7 text-navy-soft">The language we use for your updates and messages from school.</p>
@@ -112,7 +112,7 @@ function LinkChildCard() {
   }
 
   return (
-    <Frame label="link_child.frame" bodyClassName="p-6 md:p-7">
+    <Frame tone="paper" bodyClassName="p-6 md:p-7">
       <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Your children</h2>
       <ul className="mt-4 flex flex-col gap-2">
         {children.map((c) => (

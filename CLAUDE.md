@@ -43,17 +43,17 @@ Vite, React, TypeScript, Tailwind 3, React Router and Supabase, for high school 
 
 ## Design system: "Sky canvas" (whole site)
 
-Visual reference: ohhmydesign.com (match the look, never copy its text, images or code). A bright sky with slow clouds, white cards, dark navy cards for contrast, beige sticky notes, and design-tool touches: folder-tab frames, blue selection outlines with square handles, mono labels, ruler ticks. Every page is being moved to this system in stages (1 components and footer, 2 login/signup/role, 3 teacher, 4 student (done), 5 parent). The old `/app` workspace is retired and `/app/*` redirects to `/teacher`; the older "Warm Editorial Pedagogy" tokens (`primary`, `surface-*`, etc.) are still in `tailwind.config.js` but no page uses them for layout anymore. The old weekly family notes (`ParentUpdate.tsx`) are in git history (commit b2e7e9f) for Stage 5.
+Visual reference: ohhmydesign.com (match the look, never copy its text, images or code). A bright sky with slow clouds, soft rounded white cards, dark navy cards for contrast, beige sticky notes, sentence-case headlines whose last words are orange, a floating pill header and a blue "You" tag that follows the mouse. No square design-tool marks (notebook grid, folder tabs, square selection handles, ruler ticks, dot grids, file-name labels like `login.frame`): they were removed in Dec 2026 because they read as AI-made. Every page is being moved to this system in stages (1 components and footer, 2 login/signup/role, 3 teacher, 4 student (done), 5 parent). The old `/app` workspace is retired and `/app/*` redirects to `/teacher`; the older "Warm Editorial Pedagogy" tokens (`primary`, `surface-*`, etc.) are still in `tailwind.config.js` but no page uses them for layout anymore. The old weekly family notes (`ParentUpdate.tsx`) are in git history (commit b2e7e9f) for Stage 5.
 
 `/design` shows every component with sample data.
 
-Backgrounds: the landing page uses the sky with clouds (`SkyBackground`). Every other page uses `PageShell`, which puts the content on `NotebookBackground`: blue paper with a notebook grid (fine 24px squares, a stronger line every 120px) and an orange margin line on wide screens.
+Backgrounds: every page uses the sky with clouds (`SkyBackground`): the landing page directly, other pages through `PageShell`, the areas through `AreaShell`.
 
 Other pages so far:
-- `/login` (`Login.tsx`): "welcome back" header, `login.frame` card. With Supabase on it is a real login, "Forgot password?" sends a reset email. Without keys it shows `NotConnectedNote` and doesn't log anyone in (same on `/signup`).
-- `/signup` (`Signup.tsx`): "nice to meet you" header, `signup.frame` card with two steps: pick a role (`RoleCards`), then name, email, password. Teachers can name their class (Supabase on); students add a class code; parents add an invite code and a preferred language. Codes are checked before the account is made. `?role=teacher` starts on step 2. If email confirmation is on, it ends on a "Check your email" card.
+- `/login` (`Login.tsx`): "welcome back" header ("Log in to **Compass.**"), one card. With Supabase on it is a real login, "Forgot password?" sends a reset email. Without keys it shows `NotConnectedNote` and doesn't log anyone in (same on `/signup`).
+- `/signup` (`Signup.tsx`): "nice to meet you" header ("Make your **account.**"), one card with two steps: pick a role (`RoleCards`), then name, email, password. Teachers can name their class (Supabase on); students add a class code; parents add an invite code and a preferred language. Codes are checked before the account is made. `?role=teacher` starts on step 2. If email confirmation is on, it ends on a "Check your email" card.
 - `/reset-password` (`ResetPassword.tsx`): where the reset email lands. Needs `/reset-password` in the Supabase redirect URLs.
-- Areas (`components/area/AreaShell.tsx`): `/teacher`, `/student`, `/parent`. Desktop: a sidebar with a `teacher.area` style tab, the logo, the class name, the sections, and the person's name with "Log out" at the bottom. Phones and tablets: a top bar (logo, avatar, log out) and a bottom tab bar. Sections: teacher Home, Attendance, Quizzes, Reports, Class; student Home, Quizzes, My gaps, Attendance; parent Home, Progress, Messages, Settings. Every section is built. Home pages use `Bento` / `BentoItem` (`components/area/Bento.tsx`); empty states use `EmptyState` (one friendly line and one next action). `/app/*` redirects to `/login`.
+- Areas (`components/area/AreaShell.tsx`): `/teacher`, `/student`, `/parent`. Desktop: a rounded sidebar card with the logo, the class name, the sections, and the person's name with "Log out" at the bottom. Phones and tablets: a floating rounded top bar (logo, avatar, log out) and a floating rounded tab bar. The desktop sidebar is frosted. Sections: teacher Home, Attendance, Quizzes, Reports, Class; student Home, Quizzes, My gaps, Attendance; parent Home, Progress, Messages, Settings. Every section is built. Home pages use `Bento` / `BentoItem` (`components/area/Bento.tsx`); empty states use `EmptyState` (one friendly line and one next action). `/app/*` redirects to `/login`.
 - Teacher area (stage 2). Every page starts with `useClassGate()` (`components/area/classGate.tsx`) for loading, errors and "no class".
   - `/teacher` (`Home.tsx`): bento grid. Today's class (topic, attendance progress), a stat card for the last 5 school days, the latest quiz's top misconception (sample, as a `StatementCard`), and "Waiting for you" (sample review plans). Empty states when there are no students or quizzes.
   - `/teacher/attendance`: Present / Late / Absent per student, "Mark all present", today's topic (sample store), save through `useAttendance`. History is a table on md+ and a card per student on phones; flagged at twice or more.
@@ -71,17 +71,20 @@ Other pages so far:
   - `/parent/progress`: each topic as four weekly columns with plain words (the child against themselves, never other students), and recent quizzes in plain words.
   - `/parent/messages`: `ThreadCard` from the teacher with dividers 01 · This week, 02 · Working on, 03 · How you can help, and a reply box (replies kept on the device).
   - `/parent/settings`: preferred language (Korean, English, Russian, Mongolian, same list as sign-up) and "Link another child": the invite code is checked for real with `inviteCodeExists`, then waits to be linked (needs a `link_child` function).
-- `/get-started` (`GetStarted.tsx`): the `RolePicker` with three `teacher.frame` / `student.frame` / `parent.frame` cards, each with three feature chips.
+- `/get-started` (`GetStarted.tsx`): the `RolePicker` with three role cards, each with three feature chips.
 
 ### Page structure
 
 The landing page (`src/pages/Landing.tsx`) has only these parts, in order:
 
 1. Sticky header: logo; "About", "Features", "Who it’s for"; "Log in" (goes to `/login`) and "Sign up" (scrolls to "Who are you?", or goes to `/get-started` from other pages).
-2. Hero (`#about`): kinetic headline, intro in a dashed frame, "Get started" and "See how it works", a "scroll ↓" hint.
-3. "Who are you?" (`#who-are-you`): three selectable role cards and a "Continue as a …" button to `/signup?role=…`. The same picker is the `/get-started` page.
-4. Features (`#features`): five panels. Pinned with sideways scrolling on wide screens; a stacked list on mobile or with reduced motion.
-5. Footer.
+2. Hero (`#about`): a "Made for high school science classes" pill, the dot headline "NO MORE GUESSWORK." (`ParticleHeadline`: one line, two lines under 560px), "Every wrong answer has a reason ✦", a short intro on frosted white, "Get started" and "See how it works", corner notes (capstone at Sungkyunkwan University; for teachers, students and parents), a "scroll ↓" hint.
+3. How it works (`#how-it-works`): "Upload. Check. **Teach.**" and a sample `ThreadCard` between Ms. Park and Compass (messages appear one by one).
+4. Features (`#features`): five panels, each on its own surface (white, navy, paper, note, orange). Pinned with sideways scrolling on wide screens; a stacked list on mobile or with reduced motion.
+5. "Who are you?" (`#who-are-you`): three selectable role cards and a "Continue as a …" button to `/signup?role=…`. The same picker is the `/get-started` page.
+6. "This button tests **gravity.**" (`GravityToy`): each press drops science things (apples, planets, magnets…) that fall and pile up.
+7. FAQ on a paper band ("What people **ask first.**", `Accordion variant="lines"`).
+8. Footer, plus `PromoBar`: a navy bar that slides up after the hero ("Your textbook, turned into quizzes", "Start as a teacher", "Maybe later" for the visit), hidden near the footer.
 
 ### Colors
 
@@ -94,25 +97,28 @@ The landing page (`src/pages/Landing.tsx`) has only these parts, in order:
 | `navy` | `#161B26` | Body and heading text, "Continue as …" button, footer |
 | `navy-soft` | `#4A5263` | Secondary text, on white or translucent white only (7.8:1 on white) |
 | `card-line` | `#D6E6F7` | Pale blue border on white cards and pills |
-| `select` | `#3B8BEA` | Frame outlines, handles, tab labels, selected-card check |
-| `note` | `#F7E7CF` | Beige sticky notes |
+| `select` | `#3B8BEA` | Selected-card ring, the "You" cursor tag, selected-card check |
+| `note` | `#F7E7CF` | Beige sticky notes, `Frame tone="note"` |
+| `paper` | `#F6F2EA` | Warm off-white bands and `Frame tone="paper"` (FAQ band, side notes) |
 
 Contrast rules:
 - Headings and body text are navy. White text only on navy or orange backgrounds.
 - `navy-soft` is too faint on the sky, so secondary text always sits on a white card.
 - Smaller text that sits on the sky (intro paragraph, short lines, labels) gets a translucent white backing (`bg-white/80 backdrop-blur-sm`). Big navy headlines can sit directly on the sky (5.9:1 on the darkest blue).
 - `accent` (#E8572A) is only 3.6:1 on white, so use it for large text (24px+ or 19px+ bold) and decoration. Small orange text and button fills use `accent-strong`.
-- Frame tab labels are navy text on `select` blue (5:1). White on `select` is too faint for 11px text.
+- The "You" tag is navy text on `select` blue (5:1). White on `select` is too faint for small text.
+- Orange headline words sit on a white marker (`.marker` in `index.css`), so orange never sits directly on the sky.
 - Don't put orange text directly on the sky; it's too faint there. Orange goes on white cards, on a white pill, or (`accent-soft` for small text) on navy.
 
 ### Type
 
 | Family (Tailwind) | Font | Use |
 |---|---|---|
-| `font-grotesk` | Inter Tight 800–900, tight tracking | Headlines, sentence case |
+| `font-grotesk` | Instrument Sans 600–700, light negative tracking (no tighter than -0.025em, -0.045em only for the footer wordmark) | Headlines, sentence case |
 | `font-inter` | Inter | Body text, sentence case |
-| `font-mono` | JetBrains Mono | Small labels: uppercase with wide tracking. Frame tab names stay lowercase (`lesson_01.intro`) |
+| `font-mono` | JetBrains Mono | Small labels: uppercase with wide tracking. Use sparingly |
 | `font-hand` | Caveat | Handwriting inside sample cards only |
+| `font-display` (inline) | Anton | Only the hero dot headline (`ParticleHeadline`), uppercase |
 
 Pretendard is the Korean fallback in every stack.
 
@@ -120,24 +126,25 @@ Pretendard is the Korean fallback in every stack.
 
 Shared components live in `src/components/ui/`; landing-only pieces (`FeaturesScroller`, `RolePicker`) in `src/components/landing/`. Build new pages from these.
 
-- `Frame`: card with a folder-style tab (`attendance.frame`, lowercase mono). Slides up and draws its blue selection outline once when it first scrolls into view; after that the outline shows on hover or keyboard focus. `selected` keeps it on; `tone="navy"` for a dark card; `tabEnd` puts something (on a white pill) at the right of the tab row.
-- `Selection`: the outline and four square handles, used by `Frame` and `ShowcasePanel` (`tone="orange"`). CSS is `.ui-sel` in `index.css`.
-- `SelectFrame`: the older floating-tab selection frame used in the landing hero ("about.txt") and feature panels.
-- `SectionHeader`: orange script line (on a white pill so it stays readable on the sky), huge uppercase kinetic headline, optional `StickyNote`.
+- `Frame`: soft rounded card (28px corners, no tab). Slides up once when it first scrolls into view. `label` is an optional sentence-case pill at the top ("Question 3", "Chapter 2"), `tabEnd` sits at the top right, `selected` adds a blue ring, `tone` picks the surface: `white` (forms and main content), `glass` (frosted, for lists), `paper` (explanations, side notes), `note` (tips), `navy` (dark). Don't make a page all white cards: mix surfaces, and let some content sit on the sky. `hoverable` lifts it 3px with a deeper shadow (only for cards you can click or pick; `.soft-card` in `index.css`).
+- `CursorTag`: the blue "You" tag that follows the mouse with a soft lag (fine pointer only, off with reduced motion, hidden over text fields). In `PageShell` and `AreaShell`.
+- Area pages (after log in) follow the landing style: every page title keeps the page's name with the last word in orange (`SectionHeader` `highlight`, e.g. "Take **attendance.**", "Your **class.**"); headings between blocks use `BlockTitle` (`components/area/AreaBits.tsx`): bold sentence case on the sky, the part after " · " shown as an orange count badge ("Students · 4"); Bento tiles ripple in one after another (`.bento` in `index.css`).
+- `SectionHeader`: orange script line (on a white pill so it stays readable on the sky), bold sentence-case kinetic headline, optional `highlight` (last words in orange on a white marker, e.g. title "Who are" + highlight "you?"), optional `StickyNote`.
 - `StickyNote`: beige note with tape, rotated (`tilt`).
 - `StatementCard`: big orange quote mark, bold headline whose last line (`highlight`) is orange, grey body, mono footer row.
 - `StatCard`: dark navy card, big white numbers, orange symbols, mono labels. Values must be computed from sample data (`attendanceStats()`, `quizStats()`).
 - `Chip`: outlined pill with an icon; a toggle button (`selected`), a link (`to`), or a `static` tag.
 - `Button`: `orange`, `navy`, `outline` or `soft`. A circle grows from the mouse on hover, slight squeeze on press.
-- `ThreadCard`: chat card with header avatars, messages with times and file chips, orange mono dividers (`01 · THIS WEEK`), optional reply footer. `Avatar` is exported too.
-- `Accordion`: frame-tab cards with orange `01` numbers and a plus that turns into a cross. Accessible button plus region.
-- `ShowcasePanel` + `BrowserWindow`: white panel with an orange selection outline, number badge, title with an orange second line, text, and a browser mockup on the right.
-- `SiteHeader`: sticky white header with rolling-label links. Collapses to logo, "Log in", "Sign up" and a menu button on mobile.
-- `SiteFooter`: navy with rounded top, dot grid, `footer.frame` tab, orange mono eyebrow, contact line, three link columns with mono headings, ruler ticks, a huge "Compass" wordmark with an orange C, and a mono bottom bar.
+- `ThreadCard`: chat card with header avatars, messages with times and file chips, orange mono dividers (`01 · THIS WEEK`), optional reply footer, `stagger` (messages appear one by one on first view). `Avatar` is exported too.
+- `Accordion`: orange `01` numbers and a plus that turns into a cross; `variant="cards"` (rounded cards) or `"lines"` (thin dividers, for paper or navy bands). Accessible button plus region.
+- Landing only (`components/landing/`): `ParticleHeadline` (canvas of round orange dots with navy zigzag stripes; dots fly in, the mouse pushes them aside and they spring back; still with reduced motion; real text in an sr-only h1), `GravityToy` (DOM circles with simple physics; settles instantly with reduced motion), `PromoBar`.
+- `ShowcasePanel` + `BrowserWindow`: white rounded panel with a number badge, title with an orange second line, text, and a browser mockup on the right.
+- `SiteHeader`: floating white pill header (sticky, rounded-full) with rolling-label links and an orange "Sign up" pill. Collapses to logo, "Log in", "Sign up" and a menu button on mobile.
+- `SiteFooter`: navy with rounded top, orange mono eyebrow, contact line, three link columns with mono headings, a huge "Compass" wordmark with an orange C, and a mono bottom bar.
 - `Kinetic` + `Chars`: large headlines split into letters. Letters near the mouse rise into a smooth bump and tilt, then ease back. Use on every big headline. `intro` adds a letter-by-letter rise on load; `hoverColor` also turns letters near the mouse orange (hero only).
 - `hover.tsx`: `RollLabel` (rolling label inside a `roll-host` link) and `fillHover` (circle fill on a `fill-host` element, used by `Button`).
 - `SkyBackground`: fixed gradient plus clouds made from radial gradients (no blur filters).
-- `PageShell` + `NotebookBackground`: layout for every page except the landing page.
+- `PageShell`: sky, cursor tag, header, content and footer for every page except the landing page.
 - `Field`, `TextInput`, `PasswordInput`, `inputClass` (`Field.tsx`): labeled inputs with the error or hint right under the input, wired with `aria-invalid` and `aria-describedby`.
 - `RoleCards` (in `landing/RolePicker.tsx`): the three role frames; `compact` for the sign-up step.
 - `useInView`: true once an element scrolls into view; drives the `.reveal` slide-up on cards.
@@ -149,9 +156,9 @@ Shared components live in `src/components/ui/`; landing-only pieces (`FeaturesSc
 - Lenis smooth scrolling (`src/lib/smoothScroll.ts`, synced to GSAP ScrollTrigger). Use `scrollToId()` for in-page links so the sticky header doesn't cover the target.
 - GSAP + ScrollTrigger via `useGSAP` (`src/lib/motion.ts`). Animate only `transform` and `opacity`.
 - Features pin only when `(min-width: 768px) and (prefers-reduced-motion: no-preference)`; the layout uses the matching `md:motion-safe:` Tailwind variants. Panels rest between slides so scrolling steps through them one at a time.
-- Cards slide up when they scroll into view; frames draw their outline once on appear. Form steps switch with `.step-in` (220ms fade and 8px slide, ease-out-quart); focus moves to the new step's heading.
-- The headline letter bump, the rolling labels, the circle fills and frame hover outlines run only with a real mouse (`(hover: hover) and (pointer: fine)`). Tailwind's `hoverOnlyWhenSupported` keeps every `hover:` style off touch screens. Buttons and chips squeeze slightly when pressed.
-- Respect `prefers-reduced-motion`: no Lenis, no cloud drift, no slide-ups, frames appear already drawn, features as a normal list.
+- Cards slide up when they scroll into view. Hero pieces rise in after the dot headline (`.hero-in`); thread messages stagger in; the promo bar slides up (300ms) and drops away faster (200ms). Form steps switch with `.step-in` (220ms fade and 8px slide, ease-out-quart); focus moves to the new step's heading.
+- The headline letter bump, the rolling labels, the circle fills, the card hover lift and the "You" cursor tag run only with a real mouse (`(hover: hover) and (pointer: fine)`). Tailwind's `hoverOnlyWhenSupported` keeps every `hover:` style off touch screens. Buttons and chips squeeze slightly when pressed.
+- Respect `prefers-reduced-motion`: no Lenis, no cloud drift, no slide-ups, no card lift, no cursor tag, features as a normal list.
 - Mobile: stack everything, no pinned sideways scrolling.
 
 ### Writing rules

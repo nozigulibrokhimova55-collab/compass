@@ -88,10 +88,10 @@ function AttendanceBody({ att }: { att: ReturnType<typeof useAttendance> }) {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="who’s here today?" title="Attendance" />
+      <SectionHeader as="h1" size="sm" align="left" script="who’s here today?" title="Take" highlight="attendance." />
 
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <Frame label="attendance.frame" tabEnd={<DatePill>{att.todayLabel}</DatePill>} bodyClassName="p-5 md:p-7">
+        <Frame tabEnd={<DatePill>{att.todayLabel}</DatePill>} bodyClassName="p-5 md:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">{cls.name}</h2>
@@ -227,7 +227,7 @@ function History({ history, students }: { history: AttendanceDay[]; students: { 
   return (
     <section aria-labelledby="history" className="mt-16">
       <BlockTitle id="history">The last 5 school days</BlockTitle>
-      <Frame label="history.frame" className="mt-6" bodyClassName="p-0">
+      <Frame tone="glass" className="mt-6" bodyClassName="p-0">
         {/* Phones */}
         <ul className="divide-y divide-card-line md:hidden">
           {students.map((s) => {
@@ -239,7 +239,7 @@ function History({ history, students }: { history: AttendanceDay[]; students: { 
                   {history.map((d) => (
                     <span key={d.date} className="flex flex-col items-center gap-1">
                       <DayDot day={d} studentId={s.id} />
-                      <span aria-hidden="true" className="font-mono text-[11px] uppercase text-navy-soft">
+                      <span aria-hidden="true" className="font-inter font-semibold text-[14px] text-navy-soft">
                         {d.day}
                       </span>
                     </span>
@@ -258,7 +258,7 @@ function History({ history, students }: { history: AttendanceDay[]; students: { 
         <table className="hidden w-full border-collapse text-left md:table">
           <caption className="sr-only">Attendance for each student over the last five school days, with a short pattern note</caption>
           <thead>
-            <tr className="border-b border-card-line font-mono text-[12px] uppercase tracking-[0.12em] text-navy-soft">
+            <tr className="border-b border-card-line font-inter font-semibold text-[14px] text-navy-soft">
               <th scope="col" className="px-7 py-3 font-medium">
                 Student
               </th>

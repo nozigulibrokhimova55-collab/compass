@@ -42,7 +42,7 @@ function HomeBody() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="hey there" title={`Hi, ${firstName(user.name)}`} />
+      <SectionHeader as="h1" size="sm" align="left" script="hey there" title="Hi," highlight={firstName(user.name)} />
       {cls && <p className="mt-4 w-fit rounded-full bg-white/85 px-3 py-1 font-inter text-[15px] text-navy backdrop-blur-sm">You’re in {cls.name}</p>}
 
       <LiveNow />
@@ -55,8 +55,8 @@ function HomeBody() {
         {/* Next quiz */}
         <BentoItem span={4}>
           {next ? (
-            <Frame label="next.frame" className="h-full" bodyClassName="flex h-full flex-col p-6 md:p-7">
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">Next quiz</p>
+            <Frame className="h-full" bodyClassName="flex h-full flex-col p-6 md:p-7">
+              <p className="font-inter text-[14px] font-semibold text-navy-soft">Next quiz</p>
               <h2 className="mt-1 font-grotesk text-[26px] font-extrabold leading-tight tracking-[-0.02em] md:text-[30px]">{next.title}</h2>
               <p className="mt-2 font-inter text-[16px] text-navy-soft">
                 {dueText(next.dueDate)} · {plural(next.questionCount, 'question')}
@@ -67,7 +67,6 @@ function HomeBody() {
             </Frame>
           ) : (
             <EmptyState
-              label="next.frame"
               icon="celebration"
               title={studentQuizzes.length === 0 ? 'No quizzes yet' : 'You’re all caught up'}
               className="h-full"
@@ -80,13 +79,13 @@ function HomeBody() {
 
         {/* Retries due */}
         <BentoItem span={2}>
-          <Frame label="retry.frame" className="h-full" bodyClassName="flex h-full flex-col p-6">
-            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">Retry</p>
+          <Frame tone="glass" className="h-full" bodyClassName="flex h-full flex-col p-6">
+            <p className="font-inter text-[14px] font-semibold text-navy-soft">Retry</p>
             {retries.loading ? (
               <p className="mt-2 font-inter text-[16px] text-navy-soft">Loading…</p>
             ) : retries.due.length > 0 ? (
               <>
-                <p className="mt-1 font-grotesk text-[44px] font-black leading-none tracking-[-0.04em]">
+                <p className="mt-1 font-grotesk text-[44px] font-black leading-none tracking-[-0.025em]">
                   {retries.due.length}
                   <span className="text-accent"> due</span>
                 </p>

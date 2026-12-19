@@ -38,7 +38,7 @@ function MeetingsBody() {
   if (loading) return <Loading />
   if (error) {
     return (
-      <PageNotice label="error.frame" title="We couldn’t load your meetings" alert>
+      <PageNotice title="We couldn’t load your meetings" alert>
         {error} Check your connection, then reload the page.
       </PageNotice>
     )
@@ -97,13 +97,13 @@ function MeetingsBody() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="parent meetings" title="Meetings" />
+      <SectionHeader as="h1" size="sm" align="left" script="parent meetings" title="Parent" highlight="meetings." />
       <p className="mt-4 w-fit max-w-2xl rounded-xl bg-white/85 px-4 py-3 font-inter text-[15px] leading-6 text-navy backdrop-blur-sm">
         Post the times you’re free. Parents of your students book one. Every meeting is 60 minutes, and all times are Seoul time.
       </p>
 
       {/* Post free times */}
-      <Frame label="post_times.frame" className="mt-8" bodyClassName="p-5 md:p-7">
+      <Frame className="mt-8" bodyClassName="p-5 md:p-7">
         <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Post free times</h2>
         <div className="mt-4 max-w-xs">
           <Field id="meeting-day" label="Date" hint="Seoul time">
@@ -162,7 +162,7 @@ function MeetingsBody() {
       <section aria-labelledby="booked" className="mt-14">
         <BlockTitle id="booked">{`Booked · ${upcomingBooked.length}`}</BlockTitle>
         {upcomingBooked.length === 0 ? (
-          <EmptyState label="booked.frame" icon="event_busy" title="No meetings booked yet" className="mt-6 max-w-xl">
+          <EmptyState icon="event_busy" title="No meetings booked yet" className="mt-6 max-w-xl">
             When a parent books one of your free times, it shows up here with a quick look at how their child is doing.
           </EmptyState>
         ) : (
@@ -180,15 +180,15 @@ function MeetingsBody() {
       <section aria-labelledby="free" className="mt-14">
         <BlockTitle id="free">{`Free times · ${freeSlots.length}`}</BlockTitle>
         {freeSlots.length === 0 ? (
-          <EmptyState label="free_times.frame" icon="event" title="No free times posted" className="mt-6 max-w-xl">
+          <EmptyState icon="event" title="No free times posted" className="mt-6 max-w-xl">
             Pick a date and some start times above. Parents can only book times you’ve posted.
           </EmptyState>
         ) : (
-          <Frame label="free_times.frame" className="mt-6" bodyClassName="p-5 md:p-6">
+          <Frame tone="glass" className="mt-6" bodyClassName="p-5 md:p-6">
             <div className="grid gap-6">
               {groupByDay(freeSlots, (s) => s.startsAt).map((d) => (
                 <div key={d.day}>
-                  <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-navy-soft">{d.title}</p>
+                  <p className="font-inter text-[14px] font-semibold text-navy-soft">{d.title}</p>
                   <ul className="mt-2">
                     {d.items.map((s) => (
                       <li key={s.slotId} className="flex min-h-14 items-center justify-between gap-3 border-b border-card-line py-2 font-inter text-[16px] last:border-b-0">
@@ -210,7 +210,7 @@ function MeetingsBody() {
       {pastBooked.length > 0 && (
         <section aria-labelledby="recent" className="mt-14">
           <BlockTitle id="recent">Recent meetings</BlockTitle>
-          <Frame label="recent.frame" className="mt-6" bodyClassName="p-5 md:p-6">
+          <Frame tone="glass" className="mt-6" bodyClassName="p-5 md:p-6">
             <ul>
               {pastBooked.map((s) => (
                 <li key={s.slotId} className="border-b border-card-line py-3 font-inter text-[16px] last:border-b-0">
@@ -235,14 +235,14 @@ function MeetingsBody() {
 
 function BookedCard({ slot, onMove, onCancel }: { slot: TeacherSlot; onMove: () => void; onCancel: () => void }) {
   return (
-    <Frame label="meeting.frame" bodyClassName="p-5 md:p-7">
+    <Frame bodyClassName="p-5 md:p-7">
       <h3 className="font-grotesk text-[22px] font-extrabold leading-tight tracking-[-0.01em]">{slotLabel(slot.startsAt, slot.endsAt)}</h3>
       <p className="mt-1 font-inter text-[16px] text-navy-soft">
         {slot.studentName ?? 'A student'} · booked by {slot.parentName ?? 'a parent'}
       </p>
 
       <div className="mt-4 rounded-2xl bg-[#F3F7FC] p-4">
-        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-navy-soft">How they’re doing</p>
+        <p className="font-inter text-[14px] font-semibold text-navy-soft">How they’re doing</p>
         <ProgressSummary progress={slot.progress} />
       </div>
 

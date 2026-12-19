@@ -14,15 +14,15 @@ export default function ParentCalendar() {
   const withCalendars = children.filter((c) => c.calendars.length > 0)
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="in class" title="Calendar" />
+      <SectionHeader as="h1" size="sm" align="left" script="in class" title="Class" highlight="calendar." />
       {loading ? (
         <Loading />
       ) : error ? (
-        <PageNotice label="error.frame" title="We couldn’t load the calendar" alert>
+        <PageNotice title="We couldn’t load the calendar" alert>
           {error}
         </PageNotice>
       ) : withCalendars.length === 0 ? (
-        <EmptyState label="calendar.frame" icon="calendar_month" title={children.length === 0 ? 'No child linked yet' : 'No class calendar yet'} className="mt-10 max-w-xl" action={children.length === 0 ? { label: 'Link your child', to: '/parent/settings' } : undefined}>
+        <EmptyState icon="calendar_month" title={children.length === 0 ? 'No child linked yet' : 'No class calendar yet'} className="mt-10 max-w-xl" action={children.length === 0 ? { label: 'Link your child', to: '/parent/settings' } : undefined}>
           {children.length === 0 ? 'Add your child’s invite code in Settings to see their classes.' : 'When the teacher plans the term, you’ll see each class and what it covers here.'}
         </EmptyState>
       ) : (

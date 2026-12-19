@@ -74,9 +74,9 @@ export default function Login() {
 
   return (
     <PageShell>
-      <SectionHeader as="h1" size="md" script="welcome back" title="Log in" />
+      <SectionHeader as="h1" size="md" script="welcome back" title="Log in to" highlight="Compass." note="Teachers, students and parents all log in here." />
 
-      <Frame label="login.frame" className="mx-auto mt-12 w-full max-w-[480px]" bodyClassName="p-6 sm:p-8">
+      <Frame className="mx-auto mt-12 w-full max-w-[480px]" bodyClassName="p-6 sm:p-8">
         <form onSubmit={submit} noValidate className="flex flex-col gap-5">
           <p className="font-inter text-[16px] leading-6 text-navy-soft">Pick up right where you left off.</p>
 

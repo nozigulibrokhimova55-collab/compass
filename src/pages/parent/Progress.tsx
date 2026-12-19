@@ -22,7 +22,7 @@ export default function ParentProgress() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="over time" title="Progress" />
+      <SectionHeader as="h1" size="sm" align="left" script="over time" title="Progress," highlight="week by week." />
       <ChildSwitcher className="mt-6" />
       <ParentSampleNote />
 
@@ -31,12 +31,12 @@ export default function ParentProgress() {
           {`${u.firstName}’s topics · last 4 weeks`}
         </BlockTitle>
         <ul className="mt-6 grid gap-6 md:grid-cols-2">
-          {u.topics.map((t, i) => {
+          {u.topics.map((t) => {
             const now = t.weeks[t.weeks.length - 1]
             const tr = trend(t)
             return (
               <li key={t.id}>
-                <Frame label={`topic_${String(i + 1).padStart(2, '0')}.frame`} className="h-full" bodyClassName="flex h-full flex-col p-6">
+                <Frame tone="glass" className="h-full" bodyClassName="flex h-full flex-col p-6">
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">{t.name}</h2>
                     <span className="shrink-0 rounded-full bg-[#EEF4FB] px-2.5 py-0.5 font-mono text-[12px] font-semibold uppercase tracking-[0.1em]">{progressWords(now)}</span>
@@ -51,7 +51,7 @@ export default function ParentProgress() {
                   </div>
                   <div aria-hidden="true" className="mt-1.5 flex gap-2">
                     {WEEK_LABELS.map((l) => (
-                      <span key={l} className="flex-1 text-center font-mono text-[10px] uppercase leading-tight tracking-[0.06em] text-navy-soft">
+                      <span key={l} className="flex-1 text-center font-inter font-semibold text-[10px] leading-tight text-navy-soft">
                         {l}
                       </span>
                     ))}
@@ -74,7 +74,7 @@ export default function ParentProgress() {
         <BlockTitle id="quizzes" end={<SampleTag />}>
           Recent quizzes
         </BlockTitle>
-        <Frame label="quizzes.frame" className="mt-6 max-w-3xl" bodyClassName="px-6 py-2">
+        <Frame tone="paper" className="mt-6 max-w-3xl" bodyClassName="px-6 py-2">
           <ul className="divide-y divide-card-line">
             {u.quizzes.map((q) => (
               <li key={q.title} className="flex gap-3 py-4">
@@ -83,7 +83,7 @@ export default function ParentProgress() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-inter text-[16px] font-semibold leading-6">{q.title}</p>
-                  <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-navy-soft">{q.when}</p>
+                  <p className="font-inter font-semibold text-[14px] text-navy-soft">{q.when}</p>
                   <p className="mt-1 font-inter text-[15px] leading-6 text-navy-soft">{q.plain}</p>
                 </div>
               </li>

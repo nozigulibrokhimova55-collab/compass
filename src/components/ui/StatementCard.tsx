@@ -27,7 +27,7 @@ export function StatementCard({ title, highlight, children, footer, as: Heading 
       <div className="mt-5 font-inter text-[17px] leading-7 text-navy-soft">{children}</div>
       {footer && (
         <div className="mt-auto pt-7">
-          <div className="flex flex-wrap justify-between gap-2 border-t border-dashed border-card-line pt-4 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-navy-soft">
+          <div className="flex flex-wrap justify-between gap-2 border-t border-dashed border-card-line pt-4 font-inter text-[14px] font-semibold text-navy-soft">
             <span>{footer[0]}</span>
             <span>{footer[1]}</span>
           </div>

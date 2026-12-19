@@ -4,7 +4,7 @@
 const sans = ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
 const serif = ['Newsreader', 'ui-serif', 'Georgia', 'serif']
 const kr = ['"Pretendard Variable"', 'Pretendard']
-const grotesk = ['"Inter Tight"', ...kr, 'ui-sans-serif', 'system-ui', 'sans-serif']
+const grotesk = ['"Instrument Sans"', ...kr, 'ui-sans-serif', 'system-ui', 'sans-serif']
 const inter = ['Inter', ...kr, 'ui-sans-serif', 'system-ui', 'sans-serif']
 const mono = ['"JetBrains Mono"', ...kr, 'ui-monospace', 'SFMono-Regular', 'monospace']
 const hand = ['Caveat', ...kr, 'cursive']
@@ -30,6 +30,7 @@ export default {
         select: '#3B8BEA',
         live: '#3DBE6B',
         note: '#F7E7CF',
+        paper: '#F6F2EA',
         'secondary-fixed': '#f6dcdf',
         'inverse-primary': '#ffb3ae',
         outline: '#89716f',

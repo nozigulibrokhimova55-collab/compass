@@ -21,7 +21,7 @@ export function FamilyCard({ className = '' }: { className?: string }) {
   }
 
   return (
-    <Frame label="family.frame" className={`h-full ${className}`} bodyClassName="flex h-full flex-col gap-3 p-6">
+    <Frame tone="paper" className={`h-full ${className}`} bodyClassName="flex h-full flex-col gap-3 p-6">
       <p className="flex items-start gap-2 font-inter text-[16px] leading-6">
         <Icon name="family_restroom" className="mt-0.5 text-[22px] text-select" />
         <span>

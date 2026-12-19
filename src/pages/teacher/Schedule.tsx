@@ -44,10 +44,10 @@ export default function TeacherSchedule() {
   return (
     <>
       <BackLink to="/teacher/class">Class</BackLink>
-      <SectionHeader as="h1" size="sm" align="left" script="plan the term" title="Schedule" className="mt-6" />
+      <SectionHeader as="h1" size="sm" align="left" script="plan the term" title="Plan the" highlight="schedule." className="mt-6" />
       {gate ??
         (!course.book ? (
-          <EmptyState label="schedule.frame" icon="menu_book" title="Pick the textbook first" className="mt-10 max-w-xl" action={{ label: 'Choose course materials', to: `/teacher/class/${cls.id}/materials` }}>
+          <EmptyState icon="menu_book" title="Pick the textbook first" className="mt-10 max-w-xl" action={{ label: 'Choose course materials', to: `/teacher/class/${cls.id}/materials` }}>
             The calendar is built from the book’s chapters and sections.
           </EmptyState>
         ) : (
@@ -168,7 +168,7 @@ function ScheduleSetup({ classId, className, book, saved, sessions, onSaved }: {
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
         {/* Dates and days */}
-        <Frame label="setup.frame" bodyClassName="flex flex-col gap-5 p-5 md:p-7">
+        <Frame bodyClassName="flex flex-col gap-5 p-5 md:p-7">
           <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">When {className} meets</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="start-date" label="Start date" icon="event" error={errors.startDate}>
@@ -225,7 +225,7 @@ function ScheduleSetup({ classId, className, book, saved, sessions, onSaved }: {
         </Frame>
 
         {/* Chapters */}
-        <Frame label="chapters.frame" bodyClassName="p-5 md:p-7">
+        <Frame bodyClassName="p-5 md:p-7">
           <h2 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Chapters, in teaching order</h2>
           <p className="mt-1 font-inter text-[15px] leading-6 text-navy-soft">Core chapters are ticked to start. Drag to reorder, or use the arrows.</p>
           <ol className="mt-4 flex flex-col gap-2">
@@ -311,7 +311,7 @@ function ScheduleSetup({ classId, className, book, saved, sessions, onSaved }: {
             />
 
             {plan.short > 0 ? (
-              <Frame label="fix.frame" selected bodyClassName="p-5 md:p-7">
+              <Frame tone="note" selected bodyClassName="p-5 md:p-7">
                 <h3 role="alert" className="font-grotesk text-[24px] font-extrabold leading-tight tracking-[-0.01em]">
                   You have {plan.available} classes but these chapters need <span className="text-accent-strong">{plan.needed}</span>.
                 </h3>
@@ -349,7 +349,7 @@ function ScheduleSetup({ classId, className, book, saved, sessions, onSaved }: {
                 </div>
               </Frame>
             ) : (
-              <Frame label="save.frame" bodyClassName="flex flex-col gap-4 p-5 md:p-7">
+              <Frame tone="paper" bodyClassName="flex flex-col gap-4 p-5 md:p-7">
                 <h3 className="font-grotesk text-[22px] font-extrabold tracking-[-0.01em]">Looks good?</h3>
                 <p className="font-inter text-[15px] leading-6 text-navy-soft">
                   Saving puts these {plan.sessions.length} classes on the calendar for {className}. {sessions.length > 0 ? 'Upcoming classes are replaced; past ones stay.' : 'You can change it anytime.'}
@@ -390,7 +390,7 @@ function SessionList({ book, sessions, more = 0, today }: { book: Book; sessions
         const [y, m] = month.split('-').map(Number)
         const label = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
         return (
-          <Frame key={month} label={`${month}.frame`} bodyClassName="px-4 py-2 md:px-6">
+          <Frame tone="glass" key={month} bodyClassName="px-4 py-2 md:px-6">
             <h3 className="pt-3 font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">{label}</h3>
             <ol className="divide-y divide-card-line">
               {list.map((s) => {
@@ -406,7 +406,7 @@ function SessionList({ book, sessions, more = 0, today }: { book: Book; sessions
                       </span>
                       {t.detail && <span className="mt-0.5 block font-inter text-[14px] text-navy-soft">{t.detail}</span>}
                     </span>
-                    {past && <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-navy-soft">Done</span>}
+                    {past && <span className="shrink-0 font-inter font-semibold text-[14px] text-navy-soft">Done</span>}
                   </li>
                 )
               })}

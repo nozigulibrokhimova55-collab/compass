@@ -14,7 +14,7 @@ export function RoleCards({ picked, onPick, compact = false }: { picked: Role | 
       {ROLE_OPTIONS.map((r) => {
         const selected = picked === r.id
         return (
-          <Frame key={r.id} label={`${r.id}.frame`} selected={selected} bodyClassName="p-0">
+          <Frame key={r.id} selected={selected} hoverable bodyClassName="p-0">
             <button
               type="button"
               aria-pressed={selected}
@@ -60,7 +60,7 @@ export function RolePicker({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2'
 
   return (
     <div className="text-center">
-      <SectionHeader as={headingLevel} script="first things first" title="Who are you?" note="Pick one and we’ll set things up for you." />
+      <SectionHeader as={headingLevel} script="first things first" title="Who are" highlight="you?" note="Pick one and we’ll set things up for you." />
 
       <div className="mt-14">
         <RoleCards picked={picked} onPick={setPicked} />

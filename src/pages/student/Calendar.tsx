@@ -16,15 +16,15 @@ function CalendarBody() {
   const { loading, error, calendars } = useMyCalendars()
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="what’s next" title="Calendar" />
+      <SectionHeader as="h1" size="sm" align="left" script="what’s next" title="Class" highlight="calendar." />
       {loading ? (
         <Loading />
       ) : error ? (
-        <PageNotice label="error.frame" title="We couldn’t load the calendar" alert>
+        <PageNotice title="We couldn’t load the calendar" alert>
           {error}
         </PageNotice>
       ) : calendars.length === 0 ? (
-        <EmptyState label="calendar.frame" icon="calendar_month" title="No class calendar yet" className="mt-10 max-w-xl">
+        <EmptyState icon="calendar_month" title="No class calendar yet" className="mt-10 max-w-xl">
           When your teacher plans the term, you’ll see each class and the pages to read here.
         </EmptyState>
       ) : (

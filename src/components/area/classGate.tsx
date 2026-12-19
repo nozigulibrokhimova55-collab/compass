@@ -12,7 +12,7 @@ export function useClassGate(extra?: { loading?: boolean; error?: string | null;
   if (loading || extra?.loading) return <Loading />
   if (error || extra?.error) {
     return (
-      <PageNotice label="error.frame" title="We couldn’t load your class" alert>
+      <PageNotice title="We couldn’t load your class" alert>
         {error ?? extra?.error} Check your connection, then reload the page.
       </PageNotice>
     )
@@ -20,7 +20,6 @@ export function useClassGate(extra?: { loading?: boolean; error?: string | null;
   if (!cls) {
     return (
       <EmptyState
-        label="class.frame"
         icon="school"
         title="We can’t find your class"
         className="mt-10 max-w-xl"

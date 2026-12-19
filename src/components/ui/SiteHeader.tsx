@@ -44,8 +44,8 @@ export function SiteHeader() {
   const href = (id: string) => (onLanding ? `#${id}` : `/#${id}`)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-card-line/80 bg-white/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-4 md:px-8">
+    <header className="sticky top-0 z-50 px-3 pt-3 md:px-6">
+      <div className="mx-auto flex h-14 w-full max-w-[1180px] items-center justify-between gap-3 rounded-full border border-white/70 bg-white/90 pl-4 pr-2 shadow-card backdrop-blur-md md:pl-5">
         <Link to="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
           <img src="/images/logo.svg" alt="" className="h-9 w-auto" />
           <span className="font-grotesk text-[20px] font-extrabold tracking-tight text-navy">Compass</span>
@@ -65,13 +65,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link to="/login" onClick={() => setOpen(false)} className="roll-host rounded-full px-3 py-2 font-inter text-[15px] font-semibold text-navy hover:bg-sky-bottom/40 transition-colors">
+          <Link to="/login" onClick={() => setOpen(false)} className="roll-host whitespace-nowrap rounded-full px-2.5 py-2 font-inter text-[15px] font-semibold text-navy transition-colors hover:bg-sky-bottom/40 sm:px-3">
             <RollLabel>Log in</RollLabel>
           </Link>
           <a
             href="/get-started"
             onClick={toRoles}
-            className="rounded-full px-4 py-2 font-inter text-[15px] font-semibold text-accent-strong hover:bg-accent-strong hover:text-white transition-colors roll-host"
+            className="roll-host whitespace-nowrap rounded-full bg-accent-strong px-3.5 py-2 font-inter text-[15px] font-semibold text-white transition-colors hover:bg-navy sm:px-4"
           >
             <RollLabel>Sign up</RollLabel>
           </a>
@@ -89,7 +89,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Primary" className="md:hidden border-t border-card-line bg-white px-4 py-2 animate-fade-up">
+        <nav id="mobile-menu" aria-label="Primary" className="mx-auto mt-2 max-w-[1180px] rounded-[24px] border border-white/70 bg-white px-3 py-2 shadow-card animate-fade-up md:hidden">
           {LINKS.map((l) => (
             <a key={l.id} href={href(l.id)} onClick={toSection(l.id)} className="block rounded-xl px-3 py-3 font-inter text-[16px] font-medium text-navy">
               {l.label}

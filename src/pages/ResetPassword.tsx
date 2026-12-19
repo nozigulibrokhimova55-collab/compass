@@ -46,9 +46,9 @@ export default function ResetPassword() {
 
   return (
     <PageShell>
-      <SectionHeader as="h1" size="md" script="almost there" title="New password" />
+      <SectionHeader as="h1" size="md" script="almost there" title="Pick a new" highlight="password." />
 
-      <Frame label="reset.frame" className="mx-auto mt-12 w-full max-w-[480px]" bodyClassName="p-6 sm:p-8">
+      <Frame className="mx-auto mt-12 w-full max-w-[480px]" bodyClassName="p-6 sm:p-8">
         {loading ? (
           <p className="font-inter text-[16px] text-navy-soft">Checking your link…</p>
         ) : !session ? (

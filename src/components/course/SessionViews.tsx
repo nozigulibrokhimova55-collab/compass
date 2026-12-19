@@ -43,8 +43,8 @@ export function NowCards({ book, sessions, links, today, className = '' }: { boo
   const now = todayAndNext(sessions, today)
   return (
     <div className={`grid gap-6 md:grid-cols-2 ${className}`}>
-      <Frame label="today.frame" className="h-full" bodyClassName="flex h-full flex-col p-6">
-        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">Today · {longDay(today)}</p>
+      <Frame tone="glass" className="h-full" bodyClassName="flex h-full flex-col p-6">
+        <p className="font-inter text-[14px] font-semibold text-navy-soft">Today · {longDay(today)}</p>
         {now.today ? (
           <div className="mt-2 flex flex-1 flex-col items-start">
             <SessionSummary book={book} links={links} session={now.today} />
@@ -53,8 +53,8 @@ export function NowCards({ book, sessions, links, today, className = '' }: { boo
           <p className="mt-2 font-inter text-[17px] leading-7">{now.cancelledToday ? 'Class is cancelled today.' : 'No class today.'}</p>
         )}
       </Frame>
-      <Frame label="next.frame" className="h-full" bodyClassName="flex h-full flex-col p-6">
-        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">Next class{now.next ? ` · ${longDay(now.next.day)}` : ''}</p>
+      <Frame className="h-full" bodyClassName="flex h-full flex-col p-6">
+        <p className="font-inter text-[14px] font-semibold text-navy-soft">Next class{now.next ? ` · ${longDay(now.next.day)}` : ''}</p>
         {now.next ? (
           <div className="mt-2 flex flex-1 flex-col items-start">
             <SessionSummary book={book} links={links} session={now.next} />
@@ -107,7 +107,7 @@ export function SessionMonths({
         const [y, m] = month.split('-').map(Number)
         const label = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
         return (
-          <Frame key={month} label={`${month}.frame`} bodyClassName="px-3 py-2 md:px-5">
+          <Frame tone="glass" key={month} bodyClassName="px-3 py-2 md:px-5">
             <h3 className="px-1 pt-3 font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">{label}</h3>
             <ol className="divide-y divide-card-line">
               {list.map((s) => {

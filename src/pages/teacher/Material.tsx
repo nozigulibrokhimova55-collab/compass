@@ -81,19 +81,19 @@ export default function TeacherMaterial() {
   else if (state.status === 'loading') body = <Loading />
   else if (state.status === 'not-set-up') {
     body = (
-      <PageNotice label="setup.frame" title="Saving files isn’t switched on yet">
+      <PageNotice title="Saving files isn’t switched on yet">
         Its tables need to be added to the database once. Ask Mauricio (or anyone with access to Supabase) to run <span className="font-mono text-[14px] text-navy">{MATERIALS_MIGRATION}</span> in the SQL Editor, then reload this page.
       </PageNotice>
     )
   } else if (state.status === 'error') {
     body = (
-      <PageNotice label="error.frame" title="We couldn’t load this file" alert>
+      <PageNotice title="We couldn’t load this file" alert>
         {state.message}
       </PageNotice>
     )
   } else if (state.status === 'missing' || state.data.material.classId !== cls.id) {
     body = (
-      <EmptyState label="file.frame" icon="search_off" title="We can’t find that file" className="mt-10 max-w-xl" action={{ label: 'Back to course materials', to: back, icon: 'arrow_back' }}>
+      <EmptyState icon="search_off" title="We can’t find that file" className="mt-10 max-w-xl" action={{ label: 'Back to course materials', to: back, icon: 'arrow_back' }}>
         It may have been deleted, or it belongs to another class.
       </EmptyState>
     )
@@ -116,7 +116,7 @@ export default function TeacherMaterial() {
   return (
     <>
       <BackLink to={back}>Course materials</BackLink>
-      <SectionHeader as="h1" size="sm" align="left" script="your upload" title="Your file" className="mt-6" />
+      <SectionHeader as="h1" size="sm" align="left" script="your upload" title="Your" highlight="file." className="mt-6" />
       {body}
     </>
   )
@@ -236,8 +236,8 @@ function FileView({ classId, data, usedByCalendar, reload }: { classId: string; 
   return (
     <>
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <Frame label="file.frame" bodyClassName="p-6 md:p-8">
-          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-navy-soft">
+        <Frame bodyClassName="p-6 md:p-8">
+          <p className="font-inter text-[14px] font-semibold text-navy-soft">
             {fileTypeLabel(m.fileType)} · {plural(m.pageCount, unit)} · {plural(chapters.length, 'chapter')}
           </p>
           {renaming ? (
@@ -276,7 +276,7 @@ function FileView({ classId, data, usedByCalendar, reload }: { classId: string; 
           </p>
         </Frame>
 
-        <Frame label="privacy.frame" bodyClassName="p-6">
+        <Frame tone="paper" bodyClassName="p-6">
           <h2 className="font-grotesk text-[20px] font-extrabold tracking-[-0.01em]">Who sees this</h2>
           <p className="mt-2 font-inter text-[15px] leading-6 text-navy-soft">
             Only you can open the file and read its text. If you add it to the calendar, students and families see the chapter names there. They see questions only after you approve and publish a quiz.
@@ -300,9 +300,9 @@ function FileView({ classId, data, usedByCalendar, reload }: { classId: string; 
             const waiting = drafts.filter((d) => d.chapterId === c.id)
             return (
               <li key={c.id}>
-                <Frame label={`ch${String(i + 1).padStart(2, '0')}.frame`} className="h-full" bodyClassName="flex h-full flex-col gap-3 p-5 md:p-6">
+                <Frame tone="glass" label={`Chapter ${i + 1}`} className="h-full" bodyClassName="flex h-full flex-col gap-3 p-5 md:p-6">
                   <h3 className="break-words font-grotesk text-[20px] font-extrabold leading-tight tracking-[-0.01em]">{c.title}</h3>
-                  <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-navy-soft">
+                  <p className="font-inter font-semibold text-[14px] text-navy-soft">
                     {unit === 'page' ? 'Pages' : 'Lines'} {c.start} to {c.end} · {plural(pages, unit)}
                   </p>
                   {unit === 'page' && (
@@ -468,7 +468,7 @@ function AllChapterQuizzes({ chapters, onMade }: { chapters: MaterialChapter[]; 
     <section aria-labelledby="all-quizzes" className="mt-14">
       <BlockTitle id="all-quizzes">Quizzes for every chapter</BlockTitle>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <Frame label="settings.frame" bodyClassName="flex flex-col gap-5 p-5 md:p-6">
+        <Frame bodyClassName="flex flex-col gap-5 p-5 md:p-6">
           <p className="font-inter text-[15px] leading-6 text-navy-soft">
             Makes a draft quiz for each chapter, one after another. Nothing reaches students until you approve and publish each one.
           </p>
@@ -478,7 +478,7 @@ function AllChapterQuizzes({ chapters, onMade }: { chapters: MaterialChapter[]; 
           </Button>
         </Frame>
         {rows && (
-          <Frame label="progress.frame" bodyClassName="p-5 md:p-6">
+          <Frame bodyClassName="p-5 md:p-6">
             <p role="status" className="font-inter text-[15px] font-semibold">
               {running ? `${done} of ${list.length} done. Keep this page open.` : `${list.filter((c) => rows[c.id]?.state === 'ready').length} of ${list.length} drafts ready.`}
             </p>

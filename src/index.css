@@ -57,6 +57,12 @@
   opacity: 1;
   transform: none;
 }
+/* Bento tiles ripple in: each tile's cards wait a little longer than the one before. */
+.bento > :nth-child(2) .reveal { transition-delay: 70ms; }
+.bento > :nth-child(3) .reveal { transition-delay: 140ms; }
+.bento > :nth-child(4) .reveal { transition-delay: 210ms; }
+.bento > :nth-child(5) .reveal { transition-delay: 280ms; }
+.bento > :nth-child(n + 6) .reveal { transition-delay: 350ms; }
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -101,87 +107,6 @@
   }
 }
 
-/* ---------- Selection frames ---------- */
-.sel-frame {
-  position: relative;
-}
-.sel-edge {
-  position: absolute;
-  pointer-events: none;
-  border-color: #3b8bea;
-  border-style: solid;
-  border-width: 0;
-  transition: transform 260ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-.sel-edge.top {
-  top: 0;
-  left: 0;
-  right: 0;
-  border-top-width: 1.5px;
-  transform-origin: left;
-}
-.sel-edge.right {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  border-right-width: 1.5px;
-  transform-origin: top;
-  transition-delay: 200ms;
-}
-.sel-edge.bottom {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-bottom-width: 1.5px;
-  transform-origin: right;
-  transition-delay: 400ms;
-}
-.sel-edge.left {
-  top: 0;
-  left: 0;
-  bottom: 0;
-  border-left-width: 1.5px;
-  transform-origin: bottom;
-  transition-delay: 600ms;
-}
-.sel-frame.is-dashed .sel-edge {
-  border-style: dashed;
-}
-.sel-handle {
-  position: absolute;
-  z-index: 2;
-  width: 9px;
-  height: 9px;
-  background: #fff;
-  border: 1.5px solid #3b8bea;
-  pointer-events: none;
-  transition:
-    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1) 750ms,
-    opacity 160ms ease 750ms;
-}
-.sel-tab {
-  transition:
-    opacity 200ms ease,
-    transform 300ms cubic-bezier(0.2, 0, 0, 1);
-}
-/* Undrawn state (only while JS is waiting for the frame to scroll into view). */
-.sel-frame.is-waiting .sel-edge.top,
-.sel-frame.is-waiting .sel-edge.bottom {
-  transform: scaleX(0);
-}
-.sel-frame.is-waiting .sel-edge.left,
-.sel-frame.is-waiting .sel-edge.right {
-  transform: scaleY(0);
-}
-.sel-frame.is-waiting .sel-handle {
-  opacity: 0;
-  transform: scale(0);
-}
-.sel-frame.is-waiting .sel-tab {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
 /* "scroll ↓" hint under the hero: a slow bob. */
 .scroll-hint {
   animation: scroll-bob 2.4s ease-in-out infinite;
@@ -203,40 +128,6 @@
   }
 }
 
-/* Notebook background for every page except the landing page: blue paper, a fine grid,
-   a stronger line every five squares, and an orange margin line on wide screens. */
-.notebook-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background-color: #6fa9e5;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(180deg, #5b9be0 0%, #8dbdeb 60%, #a9cdf0 100%);
-  background-size:
-    120px 120px,
-    120px 120px,
-    24px 24px,
-    24px 24px,
-    100% 100%;
-  background-position: -1px -1px;
-}
-@media (min-width: 1024px) {
-  .notebook-bg::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 72px;
-    width: 2px;
-    background: rgba(232, 87, 42, 0.5);
-  }
-}
-
 /* Step change inside a form: a short fade and slide (ease-out-quart, 220ms). */
 @keyframes step-in {
   from {
@@ -248,85 +139,120 @@
   animation: step-in 220ms cubic-bezier(0.165, 0.84, 0.44, 1) both;
 }
 
-/* ---------- Design-tool selection marks (ui/Selection.tsx) ---------- */
-/* Hidden until the parent .ui-frame is outlined (drawn on first view, picked) or hovered/focused. */
-.ui-sel {
+/* ---------- Soft cards (ui/Frame.tsx) ---------- */
+/* Hover lift: a 3px rise and a deeper shadow that fades in (ease-out-quart, 220ms).
+   The shadow sits on a pseudo-element so only opacity and transform animate. */
+.soft-card {
+  transition: transform 220ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.soft-card::after {
+  content: '';
   position: absolute;
-  inset: -6px;
-  pointer-events: none;
-  z-index: 2;
-  --sel: #3b8bea;
-}
-.ui-sel.is-orange {
-  --sel: #e8572a;
-}
-.ui-sel-edge {
-  position: absolute;
-  border: 0 solid var(--sel);
-  transition: transform 220ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-.ui-sel-edge.top {
-  top: 0;
-  left: 0;
-  right: 0;
-  border-top-width: 1.5px;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.ui-sel-edge.right {
-  top: 0;
-  right: 0;
-  bottom: 0;
-  border-right-width: 1.5px;
-  transform: scaleY(0);
-  transform-origin: top;
-  transition-delay: 110ms;
-}
-.ui-sel-edge.bottom {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-bottom-width: 1.5px;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition-delay: 220ms;
-}
-.ui-sel-edge.left {
-  top: 0;
-  left: 0;
-  bottom: 0;
-  border-left-width: 1.5px;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition-delay: 330ms;
-}
-.ui-sel-handle {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: #fff;
-  border: 1.5px solid var(--sel);
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 24px 48px -20px rgba(22, 27, 38, 0.32);
   opacity: 0;
-  transform: scale(0);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .soft-card.is-hoverable:hover {
+    transform: translateY(-3px);
+  }
+  .soft-card.is-hoverable:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Orange last words of a headline, on a soft white marker so they stay readable on the sky. */
+.marker {
+  display: inline;
+  padding: 0 0.16em;
+  border-radius: 0.22em;
+  background: rgba(255, 255, 255, 0.9);
+  color: #e8572a;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* "You" tag that follows the mouse (ui/CursorTag.tsx). */
+.cursor-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #3b8bea;
+  color: #161b26;
+  font: 600 12px/18px 'Inter', 'Pretendard', sans-serif;
+  box-shadow: 0 4px 12px -4px rgba(22, 27, 38, 0.35);
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+.cursor-tag.is-on {
+  opacity: 1;
+}
+
+/* ---------- Landing motion ---------- */
+/* Hero pieces rise in after the dot headline starts flying in (ease-out-quart). */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.hero-in {
+  animation: hero-in 560ms cubic-bezier(0.165, 0.84, 0.44, 1) 120ms both;
+}
+
+/* Chat messages appear one by one when the thread first scrolls into view. */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+.thread-stagger > li {
+  opacity: 0;
+}
+.is-visible .thread-stagger > li {
+  opacity: 1;
+  animation: msg-in 380ms cubic-bezier(0.165, 0.84, 0.44, 1) both;
+}
+
+/* Bottom promo bar: slides up (enter 300ms), drops away faster (exit 200ms). */
+.promo-bar {
+  opacity: 0;
+  transform: translateY(140%);
+  pointer-events: none;
   transition:
-    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1) 380ms,
-    opacity 140ms ease 380ms;
+    transform 200ms cubic-bezier(0.55, 0.055, 0.675, 0.19),
+    opacity 200ms ease;
 }
-.ui-frame.is-outlined .ui-sel-edge,
-.ui-frame.is-hoverable:focus-within .ui-sel-edge {
-  transform: none;
-}
-.ui-frame.is-outlined .ui-sel-handle,
-.ui-frame.is-hoverable:focus-within .ui-sel-handle {
+.promo-bar.is-on {
   opacity: 1;
   transform: none;
+  pointer-events: auto;
+  transition:
+    transform 300ms cubic-bezier(0.165, 0.84, 0.44, 1),
+    opacity 200ms ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .ui-frame.is-hoverable:hover .ui-sel-edge {
-    transform: none;
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .is-visible .thread-stagger > li {
+    animation: none;
   }
-  .ui-frame.is-hoverable:hover .ui-sel-handle {
+  .thread-stagger > li {
     opacity: 1;
+  }
+  .promo-bar,
+  .promo-bar.is-on {
+    transition: opacity 150ms ease;
     transform: none;
   }
 }

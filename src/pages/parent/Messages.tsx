@@ -52,7 +52,7 @@ export default function ParentMessages() {
 
   return (
     <>
-      <SectionHeader as="h1" size="sm" align="left" script="from school" title="Messages" />
+      <SectionHeader as="h1" size="sm" align="left" script="this week" title="Messages" highlight="from school." />
       <ChildSwitcher className="mt-6" />
       <ParentSampleNote />
 

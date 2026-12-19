@@ -1,7 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { gsap, useGSAP } from '../../lib/motion'
 import { Icon } from '../Icon'
-import { SelectFrame } from '../ui/SelectFrame'
 import { Chars, Kinetic } from '../ui/Kinetic'
 
 /**
@@ -11,9 +10,17 @@ import { Chars, Kinetic } from '../ui/Kinetic'
 const PIN_MEDIA = '(min-width: 768px) and (prefers-reduced-motion: no-preference)'
 
 /** `frame` names the sample card: it appears in the window title and the "selected" tab. */
-type Feature = { title: string; text: string; madeFor: string[]; frame: string; sample: ReactNode }
+type Feature = { title: string; text: string; madeFor: string[]; sample: ReactNode }
 
-const fileName = (f: Feature, i: number) => `${String(i + 1).padStart(2, '0')}_${f.frame}.fig`
+/** Each panel gets its own surface so the row isn't five identical white cards. */
+const THEMES = [
+  { panel: 'bg-white', num: 'text-accent', title: 'text-navy', text: 'text-navy' },
+  { panel: 'bg-navy', num: 'text-accent-soft', title: 'text-white', text: 'text-white/85' },
+  { panel: 'bg-paper', num: 'text-accent', title: 'text-navy', text: 'text-navy' },
+  { panel: 'bg-note', num: 'text-accent-strong', title: 'text-navy', text: 'text-navy' },
+  { panel: 'bg-accent-strong', num: 'text-white', title: 'text-white', text: 'text-white' },
+]
+
 
 const chip = 'rounded-full border border-card-line bg-white px-2.5 py-1 font-inter text-[13px] font-medium text-navy'
 const sampleTag = 'rounded-[4px] bg-note px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-navy'
@@ -35,7 +42,6 @@ const FEATURES: Feature[] = [
     title: 'Quizzes, made for you',
     text: 'Upload your lesson notes and Compass drafts a quiz. You read it, change what you want, and only then does it go to your students.',
     madeFor: ['Teachers'],
-    frame: 'quiz_draft',
     sample: (
       <SampleCard title="Draft quiz: Forces, lesson 4">
         <p className="mb-3 flex items-center gap-1.5 font-inter text-[13px] text-navy-soft">
@@ -61,7 +67,6 @@ const FEATURES: Feature[] = [
     title: 'AI that follows your lead',
     text: 'Compass marks answers and spots the idea behind each mistake. You can adjust topics, difficulty, and wording so it fits your class, not the other way around.',
     madeFor: ['Teachers'],
-    frame: 'marking',
     sample: (
       <SampleCard title="Question 3, one student’s answer">
         <p className="rounded-lg bg-sky-bottom/25 px-3 py-2 font-hand text-[20px] leading-6 text-navy">“It slows down because the push runs out.”</p>
@@ -92,7 +97,6 @@ const FEATURES: Feature[] = [
     title: 'Attendance in a few taps',
     text: 'Take attendance quickly and notice patterns over time, without another spreadsheet.',
     madeFor: ['Teachers', 'Parents'],
-    frame: 'attendance',
     sample: (
       <SampleCard title="Period 3, today">
         <ul className="space-y-2 font-inter text-[14px] text-navy">
@@ -124,7 +128,6 @@ const FEATURES: Feature[] = [
     title: 'Focus on the gaps',
     text: 'Every student gets a retry quiz built from their own mistakes. Teachers can tweak it before it goes out, so practice is never one-size-fits-all.',
     madeFor: ['Students', 'Teachers'],
-    frame: 'retry_quiz',
     sample: (
       <SampleCard title="Retry quiz for Student A">
         <p className="mb-3 font-inter text-[13px] text-navy-soft">Built from 2 questions missed on Friday</p>
@@ -142,7 +145,6 @@ const FEATURES: Feature[] = [
     title: 'A clear view for parents',
     text: 'See what your child is good at, what they’re working on, and one simple way to help this week. In your own language, no jargon.',
     madeFor: ['Parents'],
-    frame: 'parent_view',
     sample: (
       <SampleCard title="This week for your child">
         <dl className="space-y-3 font-inter text-[14px] leading-5 text-navy">
@@ -218,7 +220,7 @@ export function FeaturesScroller() {
         <div className="mx-auto flex w-full max-w-[1240px] items-end justify-between gap-6 px-4 pt-16 md:px-8 md:motion-safe:pt-10">
           <div>
             <p className="w-fit rounded-full bg-white/80 px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-navy backdrop-blur-sm">Features</p>
-            <Kinetic id="features-title" label="What Compass does" className="mt-3 font-grotesk text-[36px] md:text-[52px] font-extrabold leading-none tracking-[-0.03em] text-navy">
+            <Kinetic id="features-title" label="What Compass does" className="mt-3 font-grotesk text-[36px] md:text-[52px] font-extrabold leading-none tracking-[-0.02em] text-navy">
               <Chars text="What Compass does" />
             </Kinetic>
           </div>
@@ -243,40 +245,25 @@ export function FeaturesScroller() {
               key={f.title}
               className="mx-auto w-full max-w-[1240px] md:motion-safe:mx-0 md:motion-safe:flex md:motion-safe:w-screen md:motion-safe:max-w-none md:motion-safe:justify-center md:motion-safe:px-8"
             >
-              <div className="w-full max-w-[1176px] overflow-hidden rounded-3xl border border-card-line bg-white shadow-card">
-                {/* Window bar, like a design file */}
-                <div className="flex h-14 items-center gap-4 border-b border-card-line px-5" aria-hidden="true">
-                  <span className="flex gap-2">
-                    <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-                    <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-                    <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-                  </span>
-                  <span className="font-mono text-[14px] font-semibold text-navy">{fileName(f, i)}</span>
-                  <span className="ml-auto font-mono text-[13px] text-navy-soft">100%</span>
-                </div>
-
-                {/* Dotted canvas */}
-                <div
-                  className="grid grid-cols-1 items-center gap-10 bg-[#F6F9FD] px-6 pb-14 pt-8 md:grid-cols-[1fr_1.05fr] md:gap-14 md:px-12 md:pb-16 md:pt-10"
-                  style={{ backgroundImage: 'radial-gradient(rgba(22,27,38,0.13) 1px, transparent 1px)', backgroundSize: '20px 20px' }}
-                >
+              <div className={`w-full max-w-[1176px] overflow-hidden rounded-[40px] shadow-card ${THEMES[i % THEMES.length].panel}`}>
+                <div className="grid grid-cols-1 items-center gap-10 px-6 py-12 md:grid-cols-[1fr_1.05fr] md:gap-14 md:px-14 md:py-16">
                   <div>
-                    <span className="font-grotesk text-[64px] md:text-[96px] font-black leading-none tracking-[-0.04em] text-accent">
+                    <span className={`font-grotesk text-[64px] md:text-[96px] font-black leading-none tracking-[-0.025em] ${THEMES[i % THEMES.length].num}`}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <Kinetic as="h3" label={f.title} className="mt-4 font-grotesk text-[28px] md:text-[40px] font-extrabold leading-[1.05] tracking-[-0.025em] text-navy">
+                    <Kinetic as="h3" label={f.title} className={`mt-4 font-grotesk text-[28px] md:text-[40px] font-extrabold leading-[1.05] tracking-[-0.025em] ${THEMES[i % THEMES.length].title}`}>
                       <Chars text={f.title} />
                     </Kinetic>
-                    <p className="mt-4 max-w-[30rem] font-inter text-[17px] leading-[28px] text-navy">{f.text}</p>
+                    <p className={`mt-4 max-w-[30rem] font-inter text-[17px] leading-[28px] ${THEMES[i % THEMES.length].text}`}>{f.text}</p>
                   </div>
 
                   <div className="relative pt-5">
-                    <SelectFrame label={`${f.frame} · selected`} tabPlacement="bottom-right" className="rounded-2xl">
+                    <div className={`rounded-[24px] shadow-float transition-transform duration-300 ${i % 2 ? 'rotate-[1.5deg]' : '-rotate-[1.5deg]'}`}>
                       {f.sample}
-                    </SelectFrame>
+                    </div>
                     {/* Orange "picked" badge with who it's made for */}
                     <div className="absolute right-0 top-0 z-10 flex translate-x-3 items-center gap-2">
-                      <span className="-rotate-3 rounded-lg bg-accent-strong px-3 py-1 font-inter text-[13px] font-semibold text-white shadow-float">
+                      <span className={`-rotate-3 rounded-lg ${i % THEMES.length === 4 ? 'bg-navy' : 'bg-accent-strong'} px-3 py-1 font-inter text-[13px] font-semibold text-white shadow-float`}>
                         Made for: {f.madeFor.join(', ')}
                       </span>
                       <span className="flex h-11 w-11 items-center justify-center rounded-full border-[2.5px] border-accent bg-white shadow-float" aria-hidden="true">
